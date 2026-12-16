@@ -1,150 +1,104 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-type Mode = 'auto' | 'day' | 'dusk' | 'night' | 'red';
-type Settings = { mode?: Mode; city?: string };
+type Shown = 'day' | 'dusk' | 'night' | 'red';
+type Settings = { mode?: 'auto' | 'day' | 'night'; city?: string };
 
 type RysEngine = {
-  CITIES: Record<string, { name: string }>;
   read: () => Settings;
-  apply: (s?: Settings) => Exclude<Mode, 'auto'>;
+  apply: (s?: Settings) => Shown;
 };
 
 declare global {
   interface Window { __rys?: RysEngine }
 }
 
-const MODES: { value: Mode; label: string; note: string }[] = [
-  { value: 'auto', label: 'Follow the evening', note: 'Dims at dusk and turns red late at night' },
-  { value: 'day', label: 'Day', note: 'Cream and ink' },
-  { value: 'dusk', label: 'Dusk', note: 'Dimmer and warmer' },
-  { value: 'night', label: 'Night', note: 'Amber on dark' },
-  { value: 'red', label: 'Red', note: 'For the middle of the night' },
-];
-
-const NAMES: Record<Exclude<Mode, 'auto'>, string> = { day: 'Day', dusk: 'Dusk', night: 'Night', red: 'Red' };
-
+/**
+ * One switch. By default the page follows the evening on its own: it dims at
+ * dusk and turns red late at night, timed from sunset where the device is.
+ * The switch flips between light and dark by hand; once flipped, a small
+ * "follow the evening" link hands control back.
+ */
 export function LightControl() {
   const [settings, setSettings] = useState<Settings>({});
-  const [current, setCurrent] = useState<Exclude<Mode, 'auto'> | null>(null);
-  const [cities, setCities] = useState<[string, string][]>([]);
-  const [open, setOpen] = useState(false);
-  const panelId = useId();
-  const wrapRef = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState<Shown | null>(null);
 
   useEffect(() => {
     const rys = window.__rys;
     if (!rys) return;
     const s = rys.read();
+    // Settings saved by the earlier five-option picker collapse to the switch.
+    const legacy = s.mode as string | undefined;
+    if (legacy === 'dusk') s.mode = 'day';
+    if (legacy === 'red') s.mode = 'night';
+    if (legacy !== s.mode) {
+      try { localStorage.setItem('rys:light', JSON.stringify(s)); } catch { /* private mode */ }
+    }
     setSettings(s);
-    setCurrent(rys.apply());
-    setCities(Object.entries(rys.CITIES).map(([k, v]) => [k, v.name]));
+    setShown(rys.apply());
     document.documentElement.setAttribute('data-mode-ready', '');
-    // Follow the evening as it happens, without a reload.
-    const t = window.setInterval(() => setCurrent(rys.apply()), 60_000);
+    const t = window.setInterval(() => setShown(rys.apply()), 60_000);
     return () => window.clearInterval(t);
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    const onDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('mousedown', onDown);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('mousedown', onDown);
-    };
-  }, [open]);
-
-  function update(next: Settings) {
-    const merged = { ...settings, ...next };
-    setSettings(merged);
-    try { localStorage.setItem('rys:light', JSON.stringify(merged)); } catch { /* private mode */ }
-    if (window.__rys) setCurrent(window.__rys.apply(merged));
+  function save(next: Settings) {
+    setSettings(next);
+    try { localStorage.setItem('rys:light', JSON.stringify(next)); } catch { /* private mode */ }
+    if (window.__rys) setShown(window.__rys.apply(next));
   }
 
-  const auto = !settings.mode || settings.mode === 'auto';
+  const dark = shown === 'night' || shown === 'red';
+  const manual = settings.mode === 'day' || settings.mode === 'night';
 
   return (
-    <div ref={wrapRef} className="no-print relative">
+    <div className="no-print flex items-center gap-3">
+      {manual && (
+        <button
+          type="button"
+          onClick={() => save({ mode: 'auto' })}
+          className="min-h-[var(--rys-touch)] text-[0.85rem] text-gold underline decoration-1 underline-offset-4"
+        >
+          Follow the evening
+        </button>
+      )}
       <button
         type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((o) => !o)}
-        className="flex min-h-[var(--rys-touch)] items-center gap-2 rounded-full border border-line px-4 text-[0.95rem] text-ink"
+        role="switch"
+        aria-checked={dark}
+        aria-label={`Night light${manual ? ', set by hand' : ', following the evening'}`}
+        onClick={() => save({ mode: dark ? 'day' : 'night' })}
+        className="relative flex h-[var(--rys-touch)] w-[5.25rem] shrink-0 items-center rounded-full border border-line bg-surface px-1.5"
       >
-        <ModeGlyph mode={current ?? 'day'} />
-        <span>
-          {current ? NAMES[current] : 'Light'}
-          <span className="sr-only">{auto ? ', following the evening' : ', set by hand'}. Change light.</span>
+        <span className="flex w-full justify-between px-1.5 text-muted" aria-hidden="true">
+          <SunGlyph />
+          <MoonGlyph />
         </span>
+        <span
+          aria-hidden="true"
+          className="absolute top-1/2 h-8 w-8 -translate-y-1/2 rounded-full bg-[rgb(var(--rys-ornament))] transition-[left] duration-300 motion-reduce:transition-none"
+          style={{ left: dark ? 'calc(100% - 2.35rem)' : '0.35rem' }}
+        />
       </button>
-
-      {open && (
-        <div
-          id={panelId}
-          className="absolute right-0 z-20 mt-2 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-line bg-surface p-4 shadow-[0_12px_40px_rgb(var(--rys-deep)/0.25)]"
-        >
-          <fieldset>
-            <legend className="mb-2 font-serif text-xl">Light</legend>
-            <div className="space-y-1">
-              {MODES.map((m) => (
-                <label key={m.value} className="flex min-h-[var(--rys-touch)] cursor-pointer items-start gap-3 rounded-lg px-2 py-2">
-                  <input
-                    type="radio"
-                    name="rys-mode"
-                    className="mt-1.5 accent-[rgb(var(--rys-gold))]"
-                    checked={(settings.mode ?? 'auto') === m.value}
-                    onChange={() => update({ mode: m.value })}
-                  />
-                  <span>
-                    <span className="block leading-snug">{m.label}</span>
-                    <span className="block text-[0.85rem] leading-snug text-muted">{m.note}</span>
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          {auto && (
-            <label className="mt-3 block text-[0.9rem] text-muted">
-              Evenings where you are
-              <select
-                className="mt-1 block min-h-[var(--rys-touch)] w-full rounded-lg border border-line bg-canvas px-3 text-base text-ink"
-                value={settings.city ?? 'byron'}
-                onChange={(e) => update({ city: e.target.value })}
-              >
-                {cities.map(([k, name]) => (
-                  <option key={k} value={k}>{name}</option>
-                ))}
-                <option value="clock">Use this device&rsquo;s clock only</option>
-              </select>
-              <span className="mt-2 block text-[0.8rem] leading-snug">
-                Sunset is worked out on this device from the city you pick. Your location is never asked for.
-              </span>
-            </label>
-          )}
-        </div>
-      )}
     </div>
   );
 }
 
-function ModeGlyph({ mode }: { mode: Exclude<Mode, 'auto'> }) {
-  // A horizon line with the sun (or moon) at a height that matches the mode.
-  const y = { day: 6, dusk: 11, night: 9, red: 9 }[mode];
+function SunGlyph() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" className="shrink-0">
-      <line x1="2" y1="14" x2="18" y2="14" stroke="currentColor" strokeWidth="1.2" />
-      {mode === 'night' || mode === 'red' ? (
-        <path d={`M11.5 ${y - 4} a4 4 0 1 0 2.5 6.6 a3.2 3.2 0 0 1 -2.5 -6.6z`} fill="currentColor" />
-      ) : (
-        <circle cx="10" cy={y} r="3.4" fill={mode === 'dusk' ? 'none' : 'currentColor'} stroke="currentColor" strokeWidth="1.2" />
-      )}
+    <svg width="18" height="18" viewBox="0 0 20 20">
+      <circle cx="10" cy="10" r="3.6" fill="currentColor" />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+        <line key={a} x1="10" y1="2" x2="10" y2="4.2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" transform={`rotate(${a} 10 10)`} />
+      ))}
+    </svg>
+  );
+}
+
+function MoonGlyph() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 20 20">
+      <path d="M12 3.5a6.5 6.5 0 1 0 4.6 11.1A5.2 5.2 0 0 1 12 3.5z" fill="currentColor" />
     </svg>
   );
 }

@@ -5,7 +5,7 @@
  */
 const STEPS = [
   { when: '90 min', what: 'Lights low and warm. Work stops.' },
-  { when: '60 min', what: 'Screens red. Room cool.' },
+  { when: '60 min', what: 'Screens red. Your routine. Room cool.' },
   { when: '30 min', what: 'Something dull, on paper.' },
   { when: 'In bed', what: 'A long, slow out-breath.' },
 ];
@@ -35,6 +35,21 @@ export function DescentDiagram() {
             </g>
           );
         })}
+        {/* The way down: one line stepping from the evening into sleep. */}
+        <defs>
+          <marker id="descent-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M1 1 L8 5 L1 9" fill="none" stroke="rgb(var(--rys-ink))" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </marker>
+        </defs>
+        <path
+          d="M18 42 H128 C150 42 158 76 186 76 H288 C310 76 318 110 346 110 H448 C470 110 478 144 506 144 H566"
+          fill="none"
+          stroke="rgb(var(--rys-ink))"
+          strokeOpacity="0.75"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          markerEnd="url(#descent-head)"
+        />
         {/* A small moon where the descent ends. */}
         <path d={`M${w - 46} 150 a14 14 0 1 0 12 22 a11 11 0 0 1 -12 -22z`} fill="rgb(var(--rys-ornament))" />
       </svg>

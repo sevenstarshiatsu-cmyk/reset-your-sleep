@@ -20,8 +20,28 @@ export const LIGHT_SCRIPT = String.raw`
     perth: { name: 'Perth', lat: -31.95, lng: 115.86 },
     darwin: { name: 'Darwin', lat: -12.46, lng: 130.84 },
     cairns: { name: 'Cairns', lat: -16.92, lng: 145.77 },
-    auckland: { name: 'Auckland', lat: -36.85, lng: 174.76 }
+    auckland: { name: 'Auckland', lat: -36.85, lng: 174.76 },
+    london: { name: 'London', lat: 51.51, lng: -0.13 },
+    newyork: { name: 'New York', lat: 40.71, lng: -74.01 },
+    losangeles: { name: 'Los Angeles', lat: 34.05, lng: -118.24 },
+    singapore: { name: 'Singapore', lat: 1.35, lng: 103.82 }
   };
+  // The device's own time zone picks the nearest city, so no one is asked
+  // where they live. An unknown zone falls back to the device clock alone.
+  var ZONES = {
+    'Australia/Brisbane': 'brisbane', 'Australia/Lindeman': 'brisbane',
+    'Australia/Sydney': 'sydney', 'Australia/ACT': 'canberra', 'Australia/Canberra': 'canberra',
+    'Australia/Melbourne': 'melbourne', 'Australia/Hobart': 'hobart',
+    'Australia/Adelaide': 'adelaide', 'Australia/Broken_Hill': 'adelaide',
+    'Australia/Perth': 'perth', 'Australia/Darwin': 'darwin',
+    'Pacific/Auckland': 'auckland', 'Europe/London': 'london', 'Europe/Dublin': 'london',
+    'America/New_York': 'newyork', 'America/Toronto': 'newyork',
+    'America/Los_Angeles': 'losangeles', 'America/Vancouver': 'losangeles',
+    'Asia/Singapore': 'singapore', 'Asia/Kuala_Lumpur': 'singapore'
+  };
+  function zoneCity() {
+    try { return ZONES[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'clock'; } catch (e) { return 'clock'; }
+  }
   var RAD = Math.PI / 180;
 
   // Sunrise and sunset for the local calendar day of 'now', as epoch ms.
@@ -62,7 +82,7 @@ export const LIGHT_SCRIPT = String.raw`
   function resolve(now, settings) {
     var s = settings || {};
     if (s.mode && s.mode !== 'auto') return s.mode;
-    var k = schedule(now, s.city || 'byron');
+    var k = schedule(now, s.city || zoneCity());
     if (now < k.rise) return 'red';
     if (now < k.duskFrom) return 'day';
     if (now < k.nightFrom) return 'dusk';
