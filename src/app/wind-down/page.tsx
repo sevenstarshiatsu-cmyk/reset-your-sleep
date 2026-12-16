@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { DescentDiagram } from '@/components/DescentDiagram';
 import { WindDownChecklist, type WindDownStep } from '@/components/WindDownChecklist';
 import { Tier, TierLegend } from '@/components/Tier';
+import { Opener } from '@/components/Opener';
+import { TonightLine } from '@/components/TonightLine';
 
 export const metadata: Metadata = { title: 'The evening wind-down' };
 
@@ -90,8 +92,10 @@ const SOURCES = [
 
 export default function WindDownPage() {
   return (
+    <>
+    <Opener slug="lamp-bedroom" />
     <article className="mx-auto max-w-5xl px-5 sm:px-8">
-      <header className="pt-10 sm:pt-16">
+      <header className="pt-8 sm:pt-12">
         <p className="text-[0.95rem] text-muted">
           <Link href="/#day-2" className="text-muted">Day 2</Link> of the reset
         </p>
@@ -99,6 +103,7 @@ export default function WindDownPage() {
         <p className="mt-5 max-w-prose font-serif text-[1.45rem] italic leading-snug text-muted sm:text-[1.6rem]">
           Falling asleep is not a switch. It is a descent, and it starts about ninety minutes before bed.
         </p>
+        <TonightLine />
         <DescentDiagram />
       </header>
 
@@ -200,5 +205,6 @@ export default function WindDownPage() {
         </ol>
       </section>
     </article>
+    </>
   );
 }

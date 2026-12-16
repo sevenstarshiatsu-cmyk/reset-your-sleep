@@ -1,0 +1,9 @@
+{
+  "_note": "Atmospheric openers, style C (film photograph), generated with Higgsfield. Downloaded into public/img at build time by scripts/fetch-images.mjs so readers' browsers only ever talk to this site.",
+  "images": [
+    { "slug": "lamp-bedroom", "job": "a6837766-a3f8-4c78-8de7-447204426de8", "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045906_a6837766-a3f8-4c78-8de7-447204426de8.png" },
+    { "slug": "dusk-hills", "job": "9306b3d7-a362-4b05-a797-ff4cd140d8ab", "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045905_9306b3d7-a362-4b05-a797-ff4cd140d8ab.png" },
+    { "slug": "veranda-sunrise", "job": "a1ecc5d2-b5de-476a-80bf-d436592736ab", "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045905_a1ecc5d2-b5de-476a-80bf-d436592736ab.png" },
+    { "slug": "moon-hills", "job": "144cb919-53cc-45bf-a8fc-686363f5af77", "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045908_144cb919-53cc-45bf-a8fc-686363f5af77.png" }
+  ]
+}

@@ -52,6 +52,7 @@ export function WindDownChecklist({ steps }: { steps: WindDownStep[] }) {
     if (!/^\d{2}:\d{2}$/.test(v)) return;
     setBedtime(v);
     try { localStorage.setItem(BEDTIME_KEY, v); } catch {}
+    window.dispatchEvent(new Event('rys:bedtime'));
   }
 
   function toggle(id: string) {
