@@ -8,7 +8,8 @@ import path from 'node:path';
 export function LightPair({ evening, morning }: { evening: string; morning: string }) {
   const has = (s: string) => existsSync(path.join(process.cwd(), 'public', 'img', `${s}.png`));
   if (!has(evening) || !has(morning)) return null;
-  const dark = 'M100 0 A100 100 0 0 0 100 200 A50 50 0 0 0 100 100 A50 50 0 0 1 100 0 Z';
+  // Yang (morning) on the left and top, Yin (evening) on the right and bottom, turning clockwise.
+  const dark = 'M100 0 A100 100 0 0 1 100 200 A50 50 0 0 1 100 100 A50 50 0 0 0 100 0 Z';
   return (
     <figure className="mx-auto w-full max-w-[22rem]">
       <svg viewBox="0 0 200 200" className="rys-image block h-auto w-full" aria-hidden="true">
@@ -17,15 +18,15 @@ export function LightPair({ evening, morning }: { evening: string; morning: stri
           <clipPath id="lp-whole"><circle cx="100" cy="100" r="100" /></clipPath>
         </defs>
         {/* Morning fills the whole circle; evening is laid over its half, so no gap is left between them. */}
-        <image href={`/_next/image?url=%2Fimg%2F${morning}.png&w=640&q=70`} x="-50" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-whole)" />
-        <image href={`/_next/image?url=%2Fimg%2F${evening}.png&w=640&q=70`} x="-60" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-dark)" />
+        <image href={`/_next/image?url=%2Fimg%2F${morning}.png&w=640&q=70`} x="-70" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-whole)" />
+        <image href={`/_next/image?url=%2Fimg%2F${evening}.png&w=640&q=70`} x="-30" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-dark)" />
         <circle cx="100" cy="50" r="8" fill="rgb(var(--rys-canvas))" fillOpacity="0.55" />
         <circle cx="100" cy="150" r="8" fill="rgb(var(--rys-deep))" fillOpacity="0.45" />
         <circle cx="100" cy="100" r="99.2" fill="none" stroke="rgb(var(--rys-ornament))" strokeWidth="1.2" />
       </svg>
       <figcaption className="mt-3 flex justify-between text-[0.85rem] text-muted">
-        <span>Evening: dim and warm</span>
         <span>Morning: bright and outside</span>
+        <span>Evening: dim and warm</span>
       </figcaption>
     </figure>
   );
