@@ -1,7 +1,8 @@
 // Downloads the generated openers listed in src/content/images.json into
 // public/img/<slug>.png. Runs before every build. A missing image never
 // fails the build: the page simply shows no opener until it is available.
-import { readFile, writeFile, access } from 'node:fs/promises';
+import { readFile, writeFile, access, mkdir } from 'node:fs/promises';
+await mkdir(new URL('../public/img/', import.meta.url), { recursive: true });
 
 const { images } = JSON.parse(await readFile(new URL('../src/content/images.json', import.meta.url), 'utf8'));
 
