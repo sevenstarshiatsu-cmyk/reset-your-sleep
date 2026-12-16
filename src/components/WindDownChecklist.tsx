@@ -86,35 +86,46 @@ export function WindDownChecklist({ steps }: { steps: WindDownStep[] }) {
         </label>
       </div>
 
-      <ol className="mt-6" aria-label="Tonight's wind-down">
+      <ol className="mt-6 overflow-hidden rounded-2xl border border-line" aria-label="Tonight's wind-down">
         {steps.map((s, i) => {
           const checked = !!done[s.id];
           // Each row sits a shade further into the dark than the one before.
           const shade = (i / (steps.length - 1)) * 0.14;
+          const time = s.minutesBefore === null ? s.whenLabel : clockAt(bedtime, s.minutesBefore);
           return (
             <li
               key={s.id}
               className="border-t border-line first:border-t-0"
               style={{ backgroundColor: `rgb(var(--rys-deep) / ${shade})` }}
             >
-              <label className="flex cursor-pointer gap-4 px-3 py-4 sm:px-4">
+              <label className="flex cursor-pointer items-start gap-4 px-4 py-4 sm:px-5">
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggle(s.id)}
                   className="rys-check mt-1 shrink-0"
-                  aria-describedby={`${s.id}-why`}
+                  aria-describedby={`${s.id}-body`}
                 />
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <span className="font-serif text-[1.2rem] text-ink">
-                      {s.minutesBefore === null ? s.whenLabel : clockAt(bedtime, s.minutesBefore)}
+                    <span className={`font-serif text-[1.25rem] ${checked ? 'text-muted' : 'text-ink'}`}>{time}</span>
+                    <span className="text-[0.85rem] text-muted">
+                      {checked ? 'Done' : s.minutesBefore === null ? '' : s.whenLabel}
                     </span>
-                    <span className="text-[0.85rem] text-muted">{s.minutesBefore === null ? '' : s.whenLabel}</span>
                   </span>
-                  <span className={`mt-1 block ${checked ? 'text-muted line-through decoration-1' : ''}`}>{s.action}</span>
-                  <span id={`${s.id}-why`} className="mt-1.5 block text-[0.9rem] leading-snug text-muted">{s.why}</span>
-                  <span className="mt-2 block"><Tier kind={s.tier} /></span>
+                  {/* Ticking folds the step away, so the evening visibly closes behind you. */}
+                  <span
+                    id={`${s.id}-body`}
+                    className="grid transition-[grid-template-rows,opacity] duration-500 ease-out motion-reduce:transition-none"
+                    style={{ gridTemplateRows: checked ? '0fr' : '1fr', opacity: checked ? 0 : 1 }}
+                    aria-hidden={checked}
+                  >
+                    <span className="min-h-0 overflow-hidden">
+                      <span className="mt-1 block">{s.action}</span>
+                      <span className="mt-1.5 block text-[0.9rem] leading-snug text-muted">{s.why}</span>
+                      <span className="mt-2 block"><Tier kind={s.tier} /></span>
+                    </span>
+                  </span>
                 </span>
               </label>
             </li>
