@@ -1,9 +1,57 @@
 {
   "_note": "Atmospheric openers, style C (film photograph), generated with Higgsfield. Downloaded into public/img at build time by scripts/fetch-images.mjs so readers' browsers only ever talk to this site.",
   "images": [
-    { "slug": "lamp-bedroom", "job": "a6837766-a3f8-4c78-8de7-447204426de8", "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045906_a6837766-a3f8-4c78-8de7-447204426de8.png" },
-    { "slug": "dusk-hills", "job": "9306b3d7-a362-4b05-a797-ff4cd140d8ab", "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045905_9306b3d7-a362-4b05-a797-ff4cd140d8ab.png" },
-    { "slug": "veranda-sunrise", "job": "a1ecc5d2-b5de-476a-80bf-d436592736ab", "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045905_a1ecc5d2-b5de-476a-80bf-d436592736ab.png" },
-    { "slug": "moon-hills", "job": "144cb919-53cc-45bf-a8fc-686363f5af77", "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045908_144cb919-53cc-45bf-a8fc-686363f5af77.png" }
+    {
+      "slug": "lamp-bedroom",
+      "job": "a6837766-a3f8-4c78-8de7-447204426de8",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045906_a6837766-a3f8-4c78-8de7-447204426de8.png"
+    },
+    {
+      "slug": "dusk-hills",
+      "job": "9306b3d7-a362-4b05-a797-ff4cd140d8ab",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045905_9306b3d7-a362-4b05-a797-ff4cd140d8ab.png"
+    },
+    {
+      "slug": "veranda-sunrise",
+      "job": "a1ecc5d2-b5de-476a-80bf-d436592736ab",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045905_a1ecc5d2-b5de-476a-80bf-d436592736ab.png"
+    },
+    {
+      "slug": "moon-hills",
+      "job": "144cb919-53cc-45bf-a8fc-686363f5af77",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_045908_144cb919-53cc-45bf-a8fc-686363f5af77.png"
+    },
+    {
+      "slug": "red-phone",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_063842_e0aae138-9f9e-4b92-9648-1edf1696dc77.png"
+    },
+    {
+      "slug": "dusk-stars",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_063841_66d8b6a1-5668-41c5-a362-cb4c350b0f96.png"
+    },
+    {
+      "slug": "night-window",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_063834_1c7059eb-9277-44f2-9b23-fbe0fb1ecb30.png"
+    },
+    {
+      "slug": "valley-mist",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_063839_7b272049-7391-4524-bc0a-b4a55e80dfb9.png"
+    },
+    {
+      "slug": "morning-bed",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_063839_d2098ebf-1abc-44c9-a210-ca470c56524b.png"
+    },
+    {
+      "slug": "notebook-lamp",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_063840_2b5f7770-6767-41dd-91e3-70e48f3b11de.png"
+    },
+    {
+      "slug": "teapot",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_063842_3ed0f6a1-3286-49b7-a9eb-9b791745a269.png"
+    },
+    {
+      "slug": "ocean-sunrise",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JXR0tUxsC4zPOavKvldYhH4GLw/hf_20261216_063842_403cb957-499e-4a85-88c1-1531eaf07ff4.png"
+    }
   ]
 }
