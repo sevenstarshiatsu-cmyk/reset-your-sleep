@@ -1,0 +1,98 @@
+/**
+ * The light-mode engine, as one plain script. It runs inline in <head> before
+ * first paint, so a reader who opens the companion at 3am never sees a flash
+ * of cream. It also defines window.__rys for the mode control to reuse.
+ *
+ * Nothing here asks for location. The reader picks a city (or the device
+ * clock); sunrise and sunset are computed on the device from that city's
+ * coordinates. The choice is kept in localStorage under "rys:light".
+ */
+export const LIGHT_SCRIPT = String.raw`
+(function () {
+  var CITIES = {
+    byron: { name: 'Byron Bay', lat: -28.64, lng: 153.61 },
+    brisbane: { name: 'Brisbane', lat: -27.47, lng: 153.03 },
+    sydney: { name: 'Sydney', lat: -33.87, lng: 151.21 },
+    canberra: { name: 'Canberra', lat: -35.28, lng: 149.13 },
+    melbourne: { name: 'Melbourne', lat: -37.81, lng: 144.96 },
+    hobart: { name: 'Hobart', lat: -42.88, lng: 147.33 },
+    adelaide: { name: 'Adelaide', lat: -34.93, lng: 138.6 },
+    perth: { name: 'Perth', lat: -31.95, lng: 115.86 },
+    darwin: { name: 'Darwin', lat: -12.46, lng: 130.84 },
+    cairns: { name: 'Cairns', lat: -16.92, lng: 145.77 },
+    auckland: { name: 'Auckland', lat: -36.85, lng: 174.76 }
+  };
+  var RAD = Math.PI / 180;
+
+  // Sunrise and sunset for the local calendar day of 'now', as epoch ms.
+  function sunTimes(now, lat, lng) {
+    var d = new Date(now);
+    var noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime();
+    var jd = noon / 86400000 + 2440587.5;
+    var n = Math.round(jd - 2451545.0 + 0.0008);
+    var js = n - lng / 360;
+    var M = (357.5291 + 0.98560028 * js) % 360;
+    var C = 1.9148 * Math.sin(M * RAD) + 0.02 * Math.sin(2 * M * RAD) + 0.0003 * Math.sin(3 * M * RAD);
+    var L = (M + C + 180 + 102.9372) % 360;
+    var jt = 2451545.0 + js + 0.0053 * Math.sin(M * RAD) - 0.0069 * Math.sin(2 * L * RAD);
+    var dec = Math.asin(Math.sin(L * RAD) * Math.sin(23.4397 * RAD));
+    var cosW = (Math.sin(-0.833 * RAD) - Math.sin(lat * RAD) * Math.sin(dec)) / (Math.cos(lat * RAD) * Math.cos(dec));
+    cosW = Math.max(-1, Math.min(1, cosW));
+    var w = Math.acos(cosW) / RAD;
+    var toMs = function (j) { return (j - 2440587.5) * 86400000; };
+    return { rise: toMs(jt - w / 360), set: toMs(jt + w / 360) };
+  }
+
+  function at(now, h, m) {
+    var d = new Date(now);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime();
+  }
+
+  // day until 45 min before sunset; dusk until 75 min after; night until
+  // 11 pm; red from 11 pm until sunrise.
+  function schedule(now, city) {
+    var c = CITIES[city];
+    var t = c ? sunTimes(now, c.lat, c.lng) : { rise: at(now, 6, 0), set: at(now, 18, 30) };
+    var duskFrom = t.set - 45 * 60000;
+    var nightFrom = t.set + 75 * 60000;
+    var redFrom = Math.max(at(now, 23, 0), nightFrom + 60 * 60000);
+    return { rise: t.rise, set: t.set, duskFrom: duskFrom, nightFrom: nightFrom, redFrom: redFrom };
+  }
+
+  function resolve(now, settings) {
+    var s = settings || {};
+    if (s.mode && s.mode !== 'auto') return s.mode;
+    var k = schedule(now, s.city || 'byron');
+    if (now < k.rise) return 'red';
+    if (now < k.duskFrom) return 'day';
+    if (now < k.nightFrom) return 'dusk';
+    if (now < k.redFrom) return 'night';
+    return 'red';
+  }
+
+  function read() {
+    try { return JSON.parse(localStorage.getItem('rys:light') || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  // ?light=night (or day, dusk, red) previews one mode without saving it.
+  function previewMode() {
+    try {
+      var m = new URLSearchParams(location.search).get('light');
+      return m === 'day' || m === 'dusk' || m === 'night' || m === 'red' ? m : null;
+    } catch (e) { return null; }
+  }
+
+  function apply(settings) {
+    var s = settings || read();
+    var p = !settings && previewMode();
+    if (p) s = { mode: p, city: s.city };
+    var mode = resolve(Date.now(), s);
+    document.documentElement.setAttribute('data-mode', mode);
+    document.documentElement.setAttribute('data-mode-source', s.mode && s.mode !== 'auto' ? 'manual' : 'auto');
+    return mode;
+  }
+
+  window.__rys = { CITIES: CITIES, sunTimes: sunTimes, schedule: schedule, resolve: resolve, read: read, apply: apply };
+  apply();
+})();
+`;

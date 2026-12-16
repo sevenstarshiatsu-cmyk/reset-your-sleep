@@ -1,0 +1,70 @@
+/*
+ * Reset Your Sleep: design tokens.
+ *
+ * Four light modes share one set of names. Colours are "r g b" triplets so
+ * Tailwind can apply alpha. Every text pairing below passes WCAG AA (4.5:1)
+ * on both canvas and surface; checked with a contrast script on 16 Dec 2026.
+ * --rys-ornament is the brand gold #B08C4F: rules, marks and drawings only,
+ * never words (2.7:1 on cream).
+ *
+ * Dusk, night and red contain no white and no blue-leaning colour.
+ */
+:root,
+[data-mode='day'] {
+  --rys-canvas: 245 238 224;   /* #F5EEE0 cream */
+  --rys-surface: 251 247 239;  /* #FBF7EF */
+  --rys-ink: 28 23 18;         /* #1C1712 */
+  --rys-muted: 92 80 70;       /* #5C5046  6.8:1 */
+  --rys-gold: 122 91 40;       /* #7A5B28  5.4:1, gold for words */
+  --rys-ornament: 176 140 79;  /* #B08C4F */
+  --rys-line: 220 205 178;     /* #DCCDB2 */
+  --rys-deep: 28 23 18;        /* the dark the descent falls into */
+  --rys-image-filter: none;
+  color-scheme: light;
+}
+
+[data-mode='dusk'] {
+  --rys-canvas: 217 199 166;   /* #D9C7A6 */
+  --rys-surface: 227 211 182;  /* #E3D3B6 */
+  --rys-ink: 28 23 18;
+  --rys-muted: 63 51 38;       /* #3F3326  7.4:1 */
+  --rys-gold: 90 65 25;        /* #5A4119  5.8:1 */
+  --rys-ornament: 140 104 50;
+  --rys-line: 191 169 132;
+  --rys-deep: 28 23 18;
+  --rys-image-filter: sepia(0.25) brightness(0.85);
+  color-scheme: light;
+}
+
+[data-mode='night'] {
+  --rys-canvas: 23 18 13;      /* #17120D */
+  --rys-surface: 34 26 18;     /* #221A12 */
+  --rys-ink: 221 174 106;      /* #DDAE6A warm amber, 9:1 */
+  --rys-muted: 190 148 89;     /* #BE9459  6.7:1 */
+  --rys-gold: 214 162 79;      /* #D6A24F */
+  --rys-ornament: 138 106 58;
+  --rys-line: 58 45 31;
+  --rys-deep: 8 6 4;
+  --rys-image-filter: sepia(0.6) brightness(0.5) saturate(0.8);
+  color-scheme: dark;
+}
+
+[data-mode='red'] {
+  --rys-canvas: 0 0 0;
+  --rys-surface: 22 2 1;       /* #160201 */
+  --rys-ink: 255 59 38;        /* #FF3B26  5.9:1 */
+  --rys-muted: 232 48 29;      /* #E8301D  4.9:1 */
+  --rys-gold: 255 59 38;
+  --rys-ornament: 150 30 18;
+  --rys-line: 70 10 5;
+  --rys-deep: 0 0 0;
+  --rys-image-filter: grayscale(1) brightness(0.45) sepia(1) saturate(6) hue-rotate(-40deg);
+  color-scheme: dark;
+}
+
+:root {
+  --rys-font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --rys-font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --rys-measure: 34rem;          /* about 66 characters of Inter at 17px */
+  --rys-touch: 44px;
+}
