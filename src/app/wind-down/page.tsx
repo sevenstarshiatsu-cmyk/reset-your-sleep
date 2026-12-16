@@ -217,7 +217,7 @@ export default function WindDownPage() {
                 tomorrow&rsquo;s page.
               </p>
             </div>
-            <LightPair evening="lamp-bedroom" morning="ocean-sunrise" />
+            <LightPair evening="lamp-bedroom" morning="valley-mist" />
           </div>
         </Band>
 

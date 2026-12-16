@@ -19,8 +19,8 @@ export function LightPair({ evening, morning }: { evening: string; morning: stri
         </defs>
         <image href={`/_next/image?url=%2Fimg%2F${evening}.png&w=640&q=70`} x="-60" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-dark)" />
         <image href={`/_next/image?url=%2Fimg%2F${morning}.png&w=640&q=70`} x="-40" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-light)" />
-        <circle cx="100" cy="50" r="9" fill="rgb(var(--rys-deep))" />
-        <circle cx="100" cy="150" r="9" fill="rgb(var(--rys-canvas))" />
+        <circle cx="100" cy="50" r="8" fill="rgb(var(--rys-canvas))" fillOpacity="0.55" />
+        <circle cx="100" cy="150" r="8" fill="rgb(var(--rys-deep))" fillOpacity="0.45" />
         <circle cx="100" cy="100" r="99.2" fill="none" stroke="rgb(var(--rys-ornament))" strokeWidth="1.2" />
       </svg>
       <figcaption className="mt-3 flex justify-between text-[0.85rem] text-muted">

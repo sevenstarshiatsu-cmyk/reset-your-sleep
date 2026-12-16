@@ -1,3 +1,7 @@
+import Image from 'next/image';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
 const SOCIAL = [
   { name: 'Instagram', href: 'https://www.instagram.com/stevenboothacupuncture/', d: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-2.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z' },
   { name: 'Facebook', href: 'https://www.facebook.com/stevenboothacupuncture', d: 'M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z' },
@@ -7,8 +11,14 @@ const SOCIAL = [
 ];
 
 export function SiteFooter() {
+  const clinic = existsSync(path.join(process.cwd(), 'public', 'img', 'clinic.png'));
   return (
     <footer className="mt-8 border-t border-line">
+      {clinic ? (
+        <a href="https://stevenboothacupuncture.com.au" className="block" aria-label="Steven Booth Acupuncture website">
+          <Image src="/img/clinic.png" alt="" width={1600} height={900} sizes="100vw" className="rys-image block h-40 w-full object-cover sm:h-56" />
+        </a>
+      ) : null}
       <div className="mx-auto grid max-w-5xl gap-8 px-5 pb-12 pt-10 text-[0.9rem] leading-relaxed text-muted sm:grid-cols-[1fr_auto] sm:px-8">
         <div className="max-w-prose space-y-3">
           <a
