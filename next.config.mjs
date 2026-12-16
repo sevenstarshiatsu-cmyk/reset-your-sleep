@@ -2,6 +2,18 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    // The companion lives at resetyoursleep.app. The old subdomain keeps
+    // working for any link already sent, carrying the path and query across.
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'sleepreset.stevenboothacupuncture.com.au' }],
+        destination: 'https://resetyoursleep.app/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
