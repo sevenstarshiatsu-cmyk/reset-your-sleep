@@ -9,16 +9,16 @@ export function LightPair({ evening, morning }: { evening: string; morning: stri
   const has = (s: string) => existsSync(path.join(process.cwd(), 'public', 'img', `${s}.png`));
   if (!has(evening) || !has(morning)) return null;
   const dark = 'M100 0 A100 100 0 0 0 100 200 A50 50 0 0 0 100 100 A50 50 0 0 1 100 0 Z';
-  const light = 'M100 0 A100 100 0 0 1 100 200 A50 50 0 0 1 100 100 A50 50 0 0 0 100 0 Z';
   return (
     <figure className="mx-auto w-full max-w-[22rem]">
       <svg viewBox="0 0 200 200" className="rys-image block h-auto w-full" aria-hidden="true">
         <defs>
           <clipPath id="lp-dark"><path d={dark} /></clipPath>
-          <clipPath id="lp-light"><path d={light} /></clipPath>
+          <clipPath id="lp-whole"><circle cx="100" cy="100" r="100" /></clipPath>
         </defs>
+        {/* Morning fills the whole circle; evening is laid over its half, so no gap is left between them. */}
+        <image href={`/_next/image?url=%2Fimg%2F${morning}.png&w=640&q=70`} x="-50" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-whole)" />
         <image href={`/_next/image?url=%2Fimg%2F${evening}.png&w=640&q=70`} x="-60" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-dark)" />
-        <image href={`/_next/image?url=%2Fimg%2F${morning}.png&w=640&q=70`} x="-40" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-light)" />
         <circle cx="100" cy="50" r="8" fill="rgb(var(--rys-canvas))" fillOpacity="0.55" />
         <circle cx="100" cy="150" r="8" fill="rgb(var(--rys-deep))" fillOpacity="0.45" />
         <circle cx="100" cy="100" r="99.2" fill="none" stroke="rgb(var(--rys-ornament))" strokeWidth="1.2" />
