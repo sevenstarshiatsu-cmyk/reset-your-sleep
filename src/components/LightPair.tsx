@@ -20,8 +20,8 @@ export function LightPair({ evening, morning }: { evening: string; morning: stri
         {/* Morning fills the whole circle; evening is laid over its half, so no gap is left between them. */}
         <image href={`/_next/image?url=%2Fimg%2F${morning}.png&w=640&q=70`} x="-70" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-whole)" />
         <image href={`/_next/image?url=%2Fimg%2F${evening}.png&w=640&q=70`} x="-30" y="0" width="300" height="200" preserveAspectRatio="xMidYMid slice" clipPath="url(#lp-dark)" />
-        <circle cx="100" cy="50" r="8" fill="rgb(var(--rys-canvas))" fillOpacity="0.55" />
-        <circle cx="100" cy="150" r="8" fill="rgb(var(--rys-deep))" fillOpacity="0.45" />
+        <circle cx="100" cy="50" r="8" fill="rgb(var(--rys-deep))" fillOpacity="0.45" />
+        <circle cx="100" cy="150" r="8" fill="rgb(var(--rys-canvas))" fillOpacity="0.55" />
         <circle cx="100" cy="100" r="99.2" fill="none" stroke="rgb(var(--rys-ornament))" strokeWidth="1.2" />
       </svg>
       <figcaption className="mt-3 flex justify-between text-[0.85rem] text-muted">
