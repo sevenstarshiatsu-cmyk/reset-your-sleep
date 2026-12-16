@@ -14,12 +14,7 @@ export function SiteFooter() {
   const clinic = existsSync(path.join(process.cwd(), 'public', 'img', 'clinic.png'));
   return (
     <footer className="mt-8 border-t border-line">
-      {clinic ? (
-        <a href="https://stevenboothacupuncture.com.au" className="block" aria-label="Steven Booth Acupuncture website">
-          <Image src="/img/clinic.png" alt="" width={1600} height={900} sizes="100vw" className="rys-image block h-40 w-full object-cover sm:h-56" />
-        </a>
-      ) : null}
-      <div className="mx-auto grid max-w-5xl gap-8 px-5 pb-12 pt-10 text-[0.9rem] leading-relaxed text-muted sm:grid-cols-[1fr_auto] sm:px-8">
+      <div className="mx-auto grid max-w-5xl gap-8 px-5 pb-12 pt-10 text-[0.9rem] leading-relaxed text-muted sm:grid-cols-[1fr_auto_auto] sm:items-start sm:px-8">
         <div className="max-w-prose space-y-3">
           <a
             href="https://stevenboothacupuncture.com.au"
@@ -43,6 +38,24 @@ export function SiteFooter() {
             It has no accounts, no advertising and no tracking.
           </p>
         </div>
+        {clinic ? (
+          <a
+            href="https://stevenboothacupuncture.com.au"
+            aria-label="Steven Booth Acupuncture website"
+            className="relative order-first block h-28 w-28 shrink-0 overflow-hidden rounded-full ring-1 ring-[rgb(var(--rys-ornament))] sm:order-none sm:mt-1 sm:h-36 sm:w-36"
+          >
+            {/* The source photo is square with the face above centre and a little right; zoom in on head and shoulders. */}
+            <Image
+              src="/img/clinic.png"
+              alt=""
+              width={600}
+              height={600}
+              sizes="(min-width: 640px) 270px, 210px"
+              className="rys-image absolute max-w-none"
+              style={{ width: '185%', height: '185%', left: '-57%', top: '-15%' }}
+            />
+          </a>
+        ) : null}
         <ul className="flex gap-1 sm:flex-col sm:items-end" aria-label="Steven on social media">
           {SOCIAL.map((s) => (
             <li key={s.name}>
