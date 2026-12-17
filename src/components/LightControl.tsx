@@ -6,6 +6,7 @@ type Shown = 'day' | 'dusk' | 'night' | 'red';
 type Settings = { mode?: 'auto' | 'day' | 'night'; city?: string };
 
 type RysEngine = {
+  zoneCoords: () => { zone: string; lat: number; lng: number; rough?: boolean };
   read: () => Settings;
   apply: (s?: Settings) => Shown;
 };
@@ -37,6 +38,20 @@ export function LightControl() {
     }
     setSettings(s);
     setShown(rys.apply());
+    // First visit from a time zone without a named city: look up rough
+    // coordinates for the zone (a static file, nothing sent), keep them, re-apply.
+    const g = rys.zoneCoords();
+    if (g.rough && g.zone) {
+      fetch('/zones.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((all: Record<string, [number, number]> | null) => {
+          const c = all?.[g.zone];
+          if (!c) return;
+          try { localStorage.setItem('rys:geo', JSON.stringify({ zone: g.zone, lat: c[0], lng: c[1] })); } catch {}
+          setShown(rys.apply());
+        })
+        .catch(() => {});
+    }
     document.documentElement.setAttribute('data-mode-ready', '');
     const t = window.setInterval(() => setShown(rys.apply()), 60_000);
     return () => window.clearInterval(t);

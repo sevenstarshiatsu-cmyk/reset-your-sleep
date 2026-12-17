@@ -27,7 +27,9 @@ export const LIGHT_SCRIPT = String.raw`
     singapore: { name: 'Singapore', lat: 1.35, lng: 103.82 }
   };
   // The device's own time zone picks the nearest city, so no one is asked
-  // where they live. An unknown zone falls back to the device clock alone.
+  // where they live. Any other zone uses rough coordinates for that zone,
+  // looked up once from /zones.json and remembered on the device; until then
+  // the clock's offset from UTC gives an approximate longitude.
   var ZONES = {
     'Australia/Brisbane': 'brisbane', 'Australia/Lindeman': 'brisbane',
     'Australia/Sydney': 'sydney', 'Australia/ACT': 'canberra', 'Australia/Canberra': 'canberra',
@@ -39,8 +41,20 @@ export const LIGHT_SCRIPT = String.raw`
     'America/Los_Angeles': 'losangeles', 'America/Vancouver': 'losangeles',
     'Asia/Singapore': 'singapore', 'Asia/Kuala_Lumpur': 'singapore'
   };
-  function zoneCity() {
-    try { return ZONES[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'clock'; } catch (e) { return 'clock'; }
+  function tz() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
+  }
+  function zoneCity() { return ZONES[tz()] || 'zone'; }
+  function zoneCoords() {
+    var z = tz();
+    try {
+      var g = JSON.parse(localStorage.getItem('rys:geo') || 'null');
+      if (g && g.zone === z) return g;
+    } catch (e) {}
+    // Standard (winter) offset, so summer time does not shift the guess.
+    var y = new Date().getFullYear();
+    var off = Math.max(new Date(y, 0, 1).getTimezoneOffset(), new Date(y, 6, 1).getTimezoneOffset());
+    return { zone: z, lat: 0, lng: -off / 4, rough: true };
   }
   var RAD = Math.PI / 180;
 
@@ -71,7 +85,7 @@ export const LIGHT_SCRIPT = String.raw`
   // day until 45 min before sunset; dusk until 75 min after; night until
   // 11 pm; red from 11 pm until sunrise.
   function schedule(now, city) {
-    var c = CITIES[city];
+    var c = CITIES[city] || (city === 'zone' ? zoneCoords() : null);
     var t = c ? sunTimes(now, c.lat, c.lng) : { rise: at(now, 6, 0), set: at(now, 18, 30) };
     var duskFrom = t.set - 45 * 60000;
     var nightFrom = t.set + 75 * 60000;
@@ -108,11 +122,33 @@ export const LIGHT_SCRIPT = String.raw`
     if (p) s = { mode: p, city: s.city };
     var mode = resolve(Date.now(), s);
     document.documentElement.setAttribute('data-mode', mode);
-    document.documentElement.setAttribute('data-mode-source', s.mode && s.mode !== 'auto' ? 'manual' : 'auto');
+    document.documentElement.setAttribute('data-mode-source', p ? 'preview' : s.mode && s.mode !== 'auto' ? 'manual' : 'auto');
     return mode;
   }
 
-  window.__rys = { CITIES: CITIES, sunTimes: sunTimes, schedule: schedule, resolve: resolve, read: read, apply: apply };
+  // Opened in the small hours (from 45 minutes after bedtime until sunrise),
+  // the wind-down page shows its night section first. ?night=1 previews it.
+  function nightView() {
+    try {
+      if (location.pathname !== '/wind-down') return;
+      if (sessionStorage.getItem('rys:fullpage')) return;
+      var q = new URLSearchParams(location.search).get('night');
+      var now = Date.now();
+      var b = (localStorage.getItem('rys:bedtime') || '22:30').split(':');
+      var d = new Date(now);
+      var bed = new Date(d.getFullYear(), d.getMonth(), d.getDate(), +b[0], +b[1]).getTime();
+      if (d.getHours() < 12 && +b[0] >= 12) bed -= 86400000;
+      var s = read();
+      var rise = schedule(now, s.city || zoneCity()).rise;
+      if (rise < now) rise += 86400000;
+      if (q === '1' || (now >= bed + 45 * 60000 && now < rise && rise - now < 14 * 3600000)) {
+        document.documentElement.setAttribute('data-nightview', '');
+      }
+    } catch (e) {}
+  }
+
+  window.__rys = { tz: tz, zoneCoords: zoneCoords, CITIES: CITIES, sunTimes: sunTimes, schedule: schedule, resolve: resolve, read: read, apply: apply };
   apply();
+  nightView();
 })();
 `;

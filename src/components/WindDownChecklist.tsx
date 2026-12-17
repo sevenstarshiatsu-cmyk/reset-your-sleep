@@ -1,18 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Tier, type TierKind } from './Tier';
-
-export type WindDownStep = {
-  id: string;
-  minutesBefore: number | null; // null = all night
-  whenLabel: string;
-  action: React.ReactNode;
-  why: React.ReactNode;
-  tier: TierKind;
-};
-
-const BEDTIME_KEY = 'rys:bedtime';
+import { Tier } from './Tier';
+import { useBedtime, clockAt, minutesToBed } from '@/lib/bedtime';
+import { MOMENTS, ALL_NIGHT, type Item } from '@/content/windDown';
 
 // A night runs noon to noon, so ticks made after midnight still count for
 // the evening they belong to, and the list is fresh again by the next dusk.
@@ -22,23 +13,40 @@ function nightKey(now = new Date()) {
   return `rys:winddown:${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-function clockAt(bedtime: string, minutesBefore: number) {
-  const [h, m] = bedtime.split(':').map(Number);
-  const total = (((h * 60 + m - minutesBefore) % 1440) + 1440) % 1440;
-  const hh = Math.floor(total / 60);
-  const mm = total % 60;
-  const h12 = hh % 12 === 0 ? 12 : hh % 12;
-  return `${h12}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'am' : 'pm'}`;
+/** Which moment the reader is in now, if the evening has begun. */
+function currentMoment(bedtime: string) {
+  const left = minutesToBed(bedtime);
+  if (left > 105 || left < -60) return null;
+  let id: string | null = null;
+  for (const m of MOMENTS) if (m.minutesBefore >= left) id = m.id;
+  return id;
 }
 
-export function WindDownChecklist({ steps }: { steps: WindDownStep[] }) {
-  const [bedtime, setBedtime] = useState('22:30');
+function ItemBody({ item }: { item: Item }) {
+  return (
+    <div>
+      <p>{item.action}{item.after}</p>
+      <details className="group mt-1">
+        <summary className="inline-flex min-h-[2.25rem] cursor-pointer list-none items-center gap-1.5 text-[0.9rem] text-gold [&::-webkit-details-marker]:hidden">
+          Why
+          <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" className="transition-transform group-open:rotate-180 motion-reduce:transition-none">
+            <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </summary>
+        <p className="pb-1 text-[0.95rem] leading-snug text-muted">{item.why}</p>
+        <p className="mt-1.5"><Tier kind={item.tier} /></p>
+      </details>
+    </div>
+  );
+}
+
+export function WindDownChecklist() {
+  const { bedtime } = useBedtime();
   const [done, setDone] = useState<Record<string, boolean>>({});
+  const [now, setNow] = useState<string | null>(null);
 
   useEffect(() => {
     try {
-      const b = localStorage.getItem(BEDTIME_KEY);
-      if (b && /^\d{2}:\d{2}$/.test(b)) setBedtime(b);
       setDone(JSON.parse(localStorage.getItem(nightKey()) || '{}'));
       // Tidy away earlier nights so nothing piles up on the device.
       for (let i = localStorage.length - 1; i >= 0; i--) {
@@ -48,12 +56,12 @@ export function WindDownChecklist({ steps }: { steps: WindDownStep[] }) {
     } catch { /* storage unavailable: the list still works for this visit */ }
   }, []);
 
-  function changeBedtime(v: string) {
-    if (!/^\d{2}:\d{2}$/.test(v)) return;
-    setBedtime(v);
-    try { localStorage.setItem(BEDTIME_KEY, v); } catch {}
-    window.dispatchEvent(new Event('rys:bedtime'));
-  }
+  useEffect(() => {
+    const tick = () => setNow(currentMoment(bedtime));
+    tick();
+    const t = setInterval(tick, 60_000);
+    return () => clearInterval(t);
+  }, [bedtime]);
 
   function toggle(id: string) {
     setDone((prev) => {
@@ -63,75 +71,66 @@ export function WindDownChecklist({ steps }: { steps: WindDownStep[] }) {
     });
   }
 
-  const first = steps.find((s) => s.minutesBefore !== null);
+  const allDone = MOMENTS.every((m) => done[m.id]);
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 rounded-2xl border border-line bg-surface px-5 py-5">
-        <div>
-          <p className="text-[0.95rem] text-muted">First step</p>
-          <p className="mt-1 font-serif text-[1.75rem] leading-tight">
-            {first ? <>Lights low at {clockAt(bedtime, first.minutesBefore ?? 90)}</> : null}
-          </p>
-        </div>
-        <label className="flex items-center gap-3 text-[0.95rem] text-muted">
-          I go to bed at
-          <input
-            type="time"
-            value={bedtime}
-            step={900}
-            onChange={(e) => changeBedtime(e.target.value)}
-            className="min-h-[var(--rys-touch)] rounded-lg border border-line bg-canvas px-3 text-base text-ink"
-          />
-        </label>
-      </div>
-
-      <ol className="mt-6 overflow-hidden rounded-2xl border border-line" aria-label="Tonight's wind-down">
-        {steps.map((s, i) => {
-          const checked = !!done[s.id];
-          // Each row sits a shade further into the dark than the one before.
-          const shade = (i / (steps.length - 1)) * 0.14;
-          const time = s.minutesBefore === null ? s.whenLabel : clockAt(bedtime, s.minutesBefore);
+      <ol className="overflow-hidden rounded-2xl border border-line" aria-label="Tonight's wind-down">
+        {MOMENTS.map((m, i) => {
+          const checked = !!done[m.id];
+          const here = now === m.id && !checked;
+          // Each moment sits a shade further into the dark than the one before.
+          const shade = (i / (MOMENTS.length - 1)) * 0.07;
+          const time = m.minutesBefore === 0 ? `${clockAt(bedtime, 0)}, in bed` : clockAt(bedtime, m.minutesBefore);
           return (
-            <li
-              key={s.id}
-              className="border-t border-line first:border-t-0"
-              style={{ backgroundColor: `rgb(var(--rys-deep) / ${shade})` }}
-            >
-              <label className="flex cursor-pointer items-start gap-4 px-4 py-4 sm:px-5">
+            <li key={m.id} className="border-t border-line first:border-t-0" style={{ backgroundColor: `rgb(var(--rys-deep) / ${shade})` }}>
+              <div className="flex items-start gap-4 px-4 py-4 sm:px-5">
                 <input
+                  id={`${m.id}-tick`}
                   type="checkbox"
                   checked={checked}
-                  onChange={() => toggle(s.id)}
-                  className="rys-check mt-1 shrink-0"
-                  aria-describedby={`${s.id}-body`}
+                  onChange={() => toggle(m.id)}
+                  className="rys-check mt-1.5 shrink-0"
+                  aria-label={`${m.name}, done`}
                 />
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <span className={`font-serif text-[1.25rem] ${checked ? 'text-muted' : 'text-ink'}`}>{time}</span>
-                    <span className="text-[0.85rem] text-muted">
-                      {checked ? 'Done' : s.minutesBefore === null ? '' : s.whenLabel}
-                    </span>
-                  </span>
-                  {/* Ticking folds the step away, so the evening visibly closes behind you. */}
-                  <span
-                    id={`${s.id}-body`}
+                <div className="min-w-0 flex-1">
+                  <label htmlFor={`${m.id}-tick`} className="flex cursor-pointer flex-wrap items-baseline gap-x-3">
+                    <span className={`font-serif text-[1.3rem] ${checked ? 'text-muted' : 'text-ink'}`}>{time}</span>
+                    <span className={checked ? 'text-muted' : 'text-ink'}>{m.name}</span>
+                    {checked ? <span className="ml-auto text-[0.85rem] text-muted">Done</span> : null}
+                    {here ? <span className="ml-auto rounded-full bg-[rgb(var(--rys-ornament)/0.25)] px-2.5 py-0.5 text-[0.8rem] text-ink">Now</span> : null}
+                  </label>
+                  {/* Ticking folds the moment away, so the evening visibly closes behind you. */}
+                  <div
                     className="grid transition-[grid-template-rows,opacity] duration-500 ease-out motion-reduce:transition-none"
                     style={{ gridTemplateRows: checked ? '0fr' : '1fr', opacity: checked ? 0 : 1 }}
                     aria-hidden={checked}
+                    {...((checked ? { inert: '' } : {}) as Record<string, string>)}
                   >
-                    <span className="min-h-0 overflow-hidden">
-                      <span className="mt-1 block">{s.action}</span>
-                      <span className="mt-1.5 block text-[0.9rem] leading-snug text-muted">{s.why}</span>
-                      <span className="mt-2 block"><Tier kind={s.tier} /></span>
-                    </span>
-                  </span>
-                </span>
-              </label>
+                    <div className="min-h-0 space-y-3 overflow-hidden pt-2">
+                      {m.items.map((it) => <ItemBody key={it.action} item={it} />)}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </li>
           );
         })}
       </ol>
+
+      {allDone ? (
+        <div className="mt-5 px-1">
+          <p className="font-serif text-[1.5rem] text-ink">That is the evening closed. Goodnight.</p>
+          <p className="mt-1 text-muted">
+            In the morning, note how the night went in <a href="#day-2-log" className="text-gold">your sleep log</a>.
+          </p>
+        </div>
+      ) : null}
+
+      <div className="mt-6 rounded-2xl border border-dashed border-line px-4 py-4 sm:px-5">
+        <p className="text-[0.9rem] text-muted">All night, set up once</p>
+        <div className="mt-1"><ItemBody item={ALL_NIGHT} /></div>
+      </div>
 
       <p className="mt-4 text-[0.9rem] text-muted">
         Your ticks and bedtime stay on this device. Nothing is sent anywhere, and the list clears itself by tomorrow afternoon.

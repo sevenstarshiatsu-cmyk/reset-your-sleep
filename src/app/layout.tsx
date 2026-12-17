@@ -6,8 +6,17 @@ import './globals.css';
 import { LIGHT_SCRIPT } from '@/lib/lightScript';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { Offline } from '@/components/Offline';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://resetyoursleep.app'),
+  openGraph: {
+    siteName: 'Reset Your Sleep',
+    type: 'website',
+    locale: 'en_AU',
+    images: [{ url: '/img/og.jpg', width: 1200, height: 630, alt: 'A warm bedside lamp in a dark room' }],
+  },
+  appleWebApp: { capable: true, title: 'Sleep reset', statusBarStyle: 'black-translucent' },
   title: { default: 'Reset Your Sleep', template: '%s · Reset Your Sleep' },
   description: 'A free five-day sleep reset from Steven Booth, built around light and dark.',
   robots: { index: false, follow: false },
@@ -17,6 +26,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+  themeColor: '#17120D',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -33,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <Offline />
       </body>
     </html>
   );

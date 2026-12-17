@@ -29,7 +29,7 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
-  img.rys-image { filter: var(--rys-image-filter); }
+  .rys-image { filter: var(--rys-image-filter); }
   @media (prefers-reduced-motion: no-preference) {
     html[data-mode-ready] body { transition: background-color 600ms ease, color 600ms ease; }
   }
@@ -97,3 +97,7 @@
 @keyframes rys-tick { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
 .rys-check:checked { animation: rys-tick 320ms ease-out; }
 @media (prefers-reduced-motion: reduce) { .rys-check:checked { animation: none; } }
+
+/* The small-hours view: only the night section, until the reader asks for more. */
+html[data-nightview] #main > :not(article),
+html[data-nightview] #main article > :not(#wake) { display: none; }

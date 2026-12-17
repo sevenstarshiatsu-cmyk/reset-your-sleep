@@ -11,7 +11,7 @@ const SOCIAL = [
 ];
 
 export function SiteFooter() {
-  const clinic = existsSync(path.join(process.cwd(), 'public', 'img', 'clinic.png'));
+  const clinic = existsSync(path.join(process.cwd(), 'public', 'img', 'clinic.jpg'));
   return (
     <footer className="mt-8 border-t border-line">
       <div className="mx-auto grid max-w-5xl gap-8 px-5 pb-12 pt-10 text-[0.9rem] leading-relaxed text-muted sm:grid-cols-[1fr_auto_auto] sm:items-start sm:px-8">
@@ -29,9 +29,8 @@ export function SiteFooter() {
           <p>
             299 Myocum Road, Ewingsdale NSW 2481
             <br />
-            <a href="tel:+61427111460" className="text-muted">0427 111 460</a>
-            <br />
-            <a href="mailto:sleep@stevenboothacupuncture.com.au" className="text-muted">sleep@stevenboothacupuncture.com.au</a>
+            <a href="tel:+61427111460" className="flex min-h-[var(--rys-touch)] items-center text-muted">0427 111 460</a>
+            <a href="mailto:sleep@stevenboothacupuncture.com.au" className="flex min-h-[var(--rys-touch)] items-center break-all text-muted">sleep@stevenboothacupuncture.com.au</a>
           </p>
           <p>
             General education, not medical advice. This companion keeps anything you tick or write on this device only.
@@ -46,7 +45,7 @@ export function SiteFooter() {
           >
             {/* The source photo is square with the face above centre and a little right; zoom in on head and shoulders. */}
             <Image
-              src="/img/clinic.png"
+              src="/img/clinic.jpg"
               alt=""
               width={600}
               height={600}

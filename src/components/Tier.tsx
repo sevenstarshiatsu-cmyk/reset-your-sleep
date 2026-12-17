@@ -29,8 +29,8 @@ export function TierGlyph({ kind, size = 10 }: { kind: TierKind; size?: number }
 
 export function Tier({ kind }: { kind: TierKind }) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.8rem] leading-none text-gold">
-      <TierGlyph kind={kind} />
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.875rem] leading-none text-muted">
+      <span className="text-gold"><TierGlyph kind={kind} size={11} /></span>
       {TIERS[kind].label}
     </span>
   );

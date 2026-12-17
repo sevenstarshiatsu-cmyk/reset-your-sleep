@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { DescentDiagram } from '@/components/DescentDiagram';
-import { WindDownChecklist, type WindDownStep } from '@/components/WindDownChecklist';
+import { WindDownChecklist } from '@/components/WindDownChecklist';
+import { ShareButton } from '@/components/ShareButton';
+import { NightBar } from '@/components/NightBar';
+import { AudioPlayer } from '@/components/AudioPlayer';
+import { SIGNUP_URL, FULL_PACK_URL } from '@/content/links';
 import { Tier, TierLegend } from '@/components/Tier';
 import type React from "react";
 import { Opener } from '@/components/Opener';
@@ -13,73 +17,6 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 export const metadata: Metadata = { title: 'The evening wind-down' };
-
-const STEPS: WindDownStep[] = [
-  {
-    id: 'overhead',
-    minutesBefore: 90,
-    whenLabel: '90 minutes before',
-    action: 'Overhead lights off. Low, warm lamps only, or switch to a gentle red light or beeswax candlelight.',
-    why: 'The cells in your eye that set the body clock appear to be concentrated in the lower part of the retina, the part that looks up. Ceiling light may have the most direct line to your clock.',
-    tier: 'established',
-  },
-  {
-    id: 'loops',
-    minutesBefore: 90,
-    whenLabel: '90 minutes before',
-    action: 'Stop work and email, if you haven’t already. Close the day’s open loops.',
-    why: 'Late problem-solving loads the queue that runs at 3am.',
-    tier: 'observation',
-  },
-  {
-    id: 'screens',
-    minutesBefore: 60,
-    whenLabel: '60 minutes before',
-    action: 'Screens down, or red. If the sunset automation is set, the phone is already red.',
-    why: 'The eye’s chronoreceptors are most sensitive to blue light around 480 nanometres, so a bright screen reads as noon. And the scroll keeps the mind switched on.',
-    tier: 'established',
-  },
-  {
-    id: 'routine',
-    minutesBefore: 60,
-    whenLabel: '60 minutes before',
-    action: 'Your evening supplements, if you take any, and your self-care routine.',
-    why: 'The same small routine at the same time each night becomes a cue in itself. The body learns the sequence that ends in sleep.',
-    tier: 'observation',
-  },
-  {
-    id: 'cool',
-    minutesBefore: 60,
-    whenLabel: '60 minutes before',
-    action: 'Cool the bedroom: cool, dark, quiet.',
-    why: 'Core temperature is meant to fall around now, and sleep comes most easily as it does. A warm room works against it.',
-    tier: 'established',
-  },
-  {
-    id: 'dull',
-    minutesBefore: 30,
-    whenLabel: '30 minutes before',
-    action: 'Something dull and analogue: a paper book, a gratitude journal and a few reflections to pack up the day, a warm shower or hot foot soak, slow stretching.',
-    why: 'Boredom is the on-ramp to sleep. Stimulation is the off-ramp.',
-    tier: 'observation',
-  },
-  {
-    id: 'breath',
-    minutesBefore: 0,
-    whenLabel: 'In bed',
-    action: 'Lengthen the exhale and turn the senses inwards: in for four, out for six to eight, for a few minutes. Or play the six-minute re-settle.',
-    why: 'A long out-breath seems to shift the nervous system off watch. It is also something to do with a busy mind that is not thinking.',
-    tier: 'synthesis',
-  },
-  {
-    id: 'dark',
-    minutesBefore: null,
-    whenLabel: 'All night',
-    action: 'Windows completely blacked out, standby lights covered, phone on flight mode and far from reach.',
-    why: 'Darkness is the signal the clock has counted on for the whole of human history. It cannot read a dark that is only mostly dark.',
-    tier: 'established',
-  },
-];
 
 const SOURCES = [
   {
@@ -104,7 +41,8 @@ const SOURCES = [
   },
 ];
 
-const hasImage = (slug: string) => existsSync(path.join(process.cwd(), 'public', 'img', `${slug}.png`));
+const hasImage = (slug: string) => existsSync(path.join(process.cwd(), 'public', 'img', `${slug}.jpg`));
+const hasAudio = (name: string) => existsSync(path.join(process.cwd(), 'public', 'audio', name));
 
 const WAKE: { icon: React.ReactNode; title: string; text: React.ReactNode; extra?: React.ReactNode; tier?: 'established' | 'observation' }[] = [
   {
@@ -153,14 +91,10 @@ function Band({ tone, children, id, label }: { tone: 'plain' | 'soft' | 'deep'; 
 
 function AudioSlot({ title, length, when }: { title: string; length: string; when: string }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-dashed border-line bg-canvas px-4 py-4">
-      <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-muted">
-        <svg width="18" height="18" viewBox="0 0 20 20"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor" /></svg>
-      </span>
-      <span className="min-w-0">
-        <span className="block font-serif text-[1.3rem] leading-tight text-ink">{title}</span>
-        <span className="block text-[0.9rem] text-muted">{length}. {when}</span>
-      </span>
+    <div className="rounded-2xl border border-dashed border-line px-4 py-4">
+      <span className="inline-block rounded-full border border-line px-2.5 py-0.5 text-[0.8rem] text-muted">Coming in January</span>
+      <span className="mt-2 block font-serif text-[1.3rem] leading-tight text-ink">{title}</span>
+      <span className="block text-[0.9rem] text-muted">{length}. {when}</span>
     </div>
   );
 }
@@ -169,38 +103,28 @@ export default function WindDownPage() {
   return (
     <>
       <Opener slug="lamp-bedroom" />
-      <div className="mx-auto max-w-5xl border-b border-line px-5 py-2 sm:px-8">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-5 py-2 sm:px-8">
         <p className="text-[0.8rem] tracking-wide text-muted">
           With Steven Booth, Qualified Acupuncture Practitioner, Byron Bay region
+        </p>
+        <p className="text-[0.85rem] text-muted">
+          Sent this by a friend? <a href={SIGNUP_URL} className="text-gold">The full reset is free: five days, six emails.</a>
         </p>
       </div>
 
       <article>
         <header className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
-          <nav aria-label="The reset" className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[0.95rem]">
-            <Link href="/" className="text-muted">All five days</Link>
-            <span className="text-muted">Day 2 of 5</span>
+          <nav aria-label="The reset" className="flex flex-wrap items-center justify-between gap-x-4 text-[0.95rem]">
+            <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">All five days</Link>
+            <span className="text-muted">Day 2</span>
           </nav>
-          <h1 className="mt-3 max-w-[14ch] text-[2.9rem] sm:text-[4.25rem]">The evening wind-down</h1>
+          <h1 className="mt-1 max-w-[14ch] text-[2.9rem] sm:text-[4.25rem]">The evening wind-down</h1>
           <p className="mt-5 max-w-prose font-serif text-[1.45rem] italic leading-snug text-muted sm:text-[1.6rem]">
             Falling asleep is not a switch. It is a descent, and it starts about ninety minutes before bed.
           </p>
           <TonightLine />
           <DescentDiagram />
         </header>
-
-        <Band tone="plain" id="tonight" label="tonight">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
-            <div className="lg:sticky lg:top-8 lg:self-start">
-              <h2 id="tonight-h" className="text-[2rem] lg:text-[2.5rem]">Tonight&rsquo;s wind-down</h2>
-              <p className="mt-2 max-w-prose text-muted">
-                Set your usual bedtime and the times fill themselves in. Tick each step as you go and it folds away, so
-                the evening closes behind you. The list is a reminder, not a score.
-              </p>
-            </div>
-            <WindDownChecklist steps={STEPS} />
-          </div>
-        </Band>
 
         <Band tone="soft" label="levers">
           <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-14">
@@ -212,16 +136,37 @@ export default function WindDownPage() {
                 and screen-free, overhead lights off first.
               </p>
               <p className="mt-3 text-muted">
-                The morning dose, for the other end of the day: about five minutes under clear sky, ten to twenty under
-                cloud, twenty to thirty in heavy grey or rain. Outdoors, not through glass. Morning light is
-                tomorrow&rsquo;s page.
+                How much morning light, and how to fit it in, is <Link href="/#day-3" className="text-gold">tomorrow&rsquo;s page</Link>.
               </p>
             </div>
             <LightPair evening="lamp-bedroom" morning="valley-mist" />
           </div>
         </Band>
 
+        <Band tone="plain" id="tonight" label="tonight">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
+            <div className="lg:sticky lg:top-8 lg:self-start">
+              <h2 id="tonight-h" className="text-[2rem] lg:text-[2.5rem]">Tonight&rsquo;s wind-down</h2>
+              <p className="mt-2 max-w-prose text-muted">
+                Four moments, timed from your bedtime. Tick each as you go and it folds away, so the evening closes
+                behind you. Tap &ldquo;Why&rdquo; for the reason behind any step. The list is a reminder, not a score.
+              </p>
+              {hasAudio('wind-down.mp3') ? (
+                <div className="mt-6 max-w-md">
+                  <AudioPlayer
+                    src="/audio/wind-down.mp3"
+                    title="Listen instead"
+                    note="The wind-down, spoken. About a minute and a half. Read by an AI copy of Steven’s voice."
+                  />
+                </div>
+              ) : null}
+            </div>
+            <WindDownChecklist />
+          </div>
+        </Band>
+
         <Band tone="deep" id="wake" label="wake">
+          <NightBar />
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
             <h2 id="wake-h" className="text-[2rem] lg:text-[2.5rem]">If you wake in the night</h2>
             <ul className="space-y-8">
@@ -244,25 +189,14 @@ export default function WindDownPage() {
           <div className="mx-auto max-w-2xl">
             <h2 id="also-h" className="text-center text-[2rem]">Also on Day 2</h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <AudioSlot title="The six-minute re-settle" length="About 6 minutes, in Steven’s voice" when="For bedtime, or for when you wake. Recording in January." />
-              <div className="rounded-2xl border border-line bg-surface px-4 py-4">
-                <span className="block font-serif text-[1.3rem] leading-tight text-ink">The two-week sleep log</span>
+              <AudioSlot title="The six-minute re-settle" length="About 6 minutes, in Steven’s voice" when="For bedtime, or for when you wake." />
+              <div id="day-2-log" className="scroll-mt-4 rounded-2xl border border-dashed border-line px-4 py-4">
+                <span className="inline-block rounded-full border border-line px-2.5 py-0.5 text-[0.8rem] text-muted">Coming in January</span>
+                <span className="mt-2 block font-serif text-[1.3rem] leading-tight text-ink">The two-week sleep log</span>
                 <span className="mt-1 block text-[0.95rem] text-muted">
-                  One short entry a night, kept on this device. Start it tonight; on Day 5 you&rsquo;ll see what to do with it.
+                  One short entry a night, kept on this device. On Day 5 you&rsquo;ll see what to do with it.
                 </span>
               </div>
-            </div>
-
-            <div className="mt-10 flex flex-col items-center gap-2">
-              <Link
-                href="/#day-3"
-                className="rys-primary inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full bg-ink px-8 text-[1.05rem] text-canvas no-underline sm:w-auto"
-              >
-                Next: Day 3, morning light
-              </Link>
-              <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center justify-center px-4 text-muted">
-                Back to all five days
-              </Link>
             </div>
           </div>
         </Band>
@@ -270,7 +204,7 @@ export default function WindDownPage() {
         <Band tone="soft" id="full-pack" label="pack">
           <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
             {hasImage('full-pack') ? (
-              <Image src="/img/full-pack.png" alt="" width={2336} height={1752} sizes="(min-width: 768px) 460px, 100vw" className="rys-image block aspect-[4/3] h-auto w-full rounded-2xl object-cover" />
+              <Image src="/img/full-pack.jpg" alt="" width={1800} height={1350} sizes="(min-width: 768px) 460px, 100vw" className="rys-image block aspect-[4/3] h-auto w-full rounded-2xl object-cover" />
             ) : null}
             <div>
               <h2 id="pack-h" className="text-[1.9rem]">For the nights after the reset</h2>
@@ -280,12 +214,29 @@ export default function WindDownPage() {
                 is asked most, and the organ clock.
               </p>
               <Link
-                href="/#extra"
+                href={FULL_PACK_URL}
                 className="mt-6 inline-flex min-h-[var(--rys-touch)] items-center justify-center rounded-full border border-ink px-6 text-ink no-underline"
               >
                 See the Full Pack, $29 AUD
               </Link>
             </div>
+          </div>
+        </Band>
+
+        <Band tone="plain" id="next" label="next">
+          <div className="mx-auto flex max-w-2xl flex-col items-center gap-2 text-center">
+            <h2 id="next-h" className="sr-only">Where next</h2>
+            <Link
+              href="/#day-3"
+              className="rys-primary inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full bg-ink px-8 text-[1.05rem] text-canvas no-underline sm:w-auto"
+            >
+              Next: Day 3, morning light
+            </Link>
+            <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center justify-center px-4 text-muted">
+              Back to all five days
+            </Link>
+            <p className="mt-8 text-muted">Know someone who is awake at 3am?</p>
+            <ShareButton />
           </div>
         </Band>
 
