@@ -92,8 +92,7 @@ function Band({ tone, children, id, label }: { tone: 'plain' | 'soft' | 'deep'; 
 function AudioSlot({ title, length, when }: { title: string; length: string; when: string }) {
   return (
     <div className="rounded-2xl border border-dashed border-line px-4 py-4">
-      <span className="inline-block rounded-full border border-line px-2.5 py-0.5 text-[0.8rem] text-muted">Coming in January</span>
-      <span className="mt-2 block font-serif text-[1.3rem] leading-tight text-ink">{title}</span>
+      <span className="block font-serif text-[1.3rem] leading-tight text-ink">{title}</span>
       <span className="block text-[0.9rem] text-muted">{length}. {when}</span>
     </div>
   );
@@ -105,7 +104,9 @@ export default function WindDownPage() {
       <Opener slug="lamp-bedroom" />
       <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-5 py-2 sm:px-8">
         <p className="text-[0.8rem] tracking-wide text-muted">
-          With Steven Booth, Qualified Acupuncture Practitioner, Byron Bay region
+          With{' '}
+          <a href="https://stevenboothacupuncture.com.au" className="text-gold">Steven Allan Booth, Qualified Acupuncture Practitioner</a>
+          , Byron Bay, Australia
         </p>
         <p className="text-[0.85rem] text-muted">
           Sent this by a friend? <a href={SIGNUP_URL} className="text-gold">The full reset is free: five days, six emails.</a>
@@ -156,7 +157,7 @@ export default function WindDownPage() {
                   <AudioPlayer
                     src="/audio/wind-down.mp3"
                     title="Listen instead"
-                    note="The wind-down, spoken. About a minute and a half. Read by an AI copy of Steven’s voice."
+                    note="The wind-down, spoken. About two and a half minutes. Read by an AI copy of Steven’s voice."
                   />
                 </div>
               ) : null}
@@ -191,8 +192,7 @@ export default function WindDownPage() {
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <AudioSlot title="The six-minute re-settle" length="About 6 minutes, in Steven’s voice" when="For bedtime, or for when you wake." />
               <div id="day-2-log" className="scroll-mt-4 rounded-2xl border border-dashed border-line px-4 py-4">
-                <span className="inline-block rounded-full border border-line px-2.5 py-0.5 text-[0.8rem] text-muted">Coming in January</span>
-                <span className="mt-2 block font-serif text-[1.3rem] leading-tight text-ink">The two-week sleep log</span>
+                <span className="block font-serif text-[1.3rem] leading-tight text-ink">The two-week sleep log</span>
                 <span className="mt-1 block text-[0.95rem] text-muted">
                   One short entry a night, kept on this device. On Day 5 you&rsquo;ll see what to do with it.
                 </span>
@@ -235,7 +235,7 @@ export default function WindDownPage() {
             <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center justify-center px-4 text-muted">
               Back to all five days
             </Link>
-            <p className="mt-8 text-muted">Know someone who is awake at 3am?</p>
+            <p className="mt-8 text-muted">Know someone who needs to reset their sleep?</p>
             <ShareButton />
           </div>
         </Band>

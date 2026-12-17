@@ -26,9 +26,9 @@ export function LightPair({ evening, morning }: { evening: string; morning: stri
         <div className="absolute inset-0" style={{ WebkitMaskImage: MASK, maskImage: MASK, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }}>
           <Image src={`/img/${evening}.jpg`} alt="" fill sizes={sizes} className="rys-image object-cover object-[65%_50%]" />
         </div>
-        <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <circle cx="100" cy="50" r="8" fill="rgb(var(--rys-deep))" fillOpacity="0.45" />
-          <circle cx="100" cy="150" r="8" fill="rgb(var(--rys-canvas))" fillOpacity="0.55" />
+        <svg viewBox="0 0 200 200" className="rys-image absolute inset-0 h-full w-full" aria-hidden="true">
+          <circle cx="100" cy="50" r="8" fill="#000" fillOpacity="0.9" />
+          <circle cx="100" cy="150" r="8" fill="#fff" fillOpacity="0.9" />
         </svg>
       </div>
       <figcaption className="mt-3 flex justify-between text-[0.85rem] text-muted">
