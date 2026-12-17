@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Reset Your Sleep',
     short_name: 'Sleep reset',
     description: 'A free five-day sleep reset from Steven Booth, built around light and dark.',
-    start_url: '/wind-down',
+    start_url: '/',
     display: 'standalone',
     background_color: '#17120D',
     theme_color: '#17120D',

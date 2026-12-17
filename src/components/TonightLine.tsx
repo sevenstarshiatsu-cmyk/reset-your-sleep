@@ -75,7 +75,7 @@ export function TonightLine() {
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4 4 0 0 0-4 4v3L2.5 11h11L12 8.5v-3a4 4 0 0 0-4-4zM6.5 13a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" /></svg>
           Remind me as bedtime approaches
         </button>
-        <a href="#wake" className="inline-flex min-h-[var(--rys-touch)] items-center text-[0.95rem] text-gold">Awake in the night? Go straight there</a>
+        <a href="/night" className="inline-flex min-h-[var(--rys-touch)] items-center text-[0.95rem] text-gold">Awake in the night? Go straight there</a>
       </div>
       <p className="mt-1 text-[0.85rem] text-muted">
         Adds four daily reminders to your phone&rsquo;s calendar, one for each step below. Made on this device; nothing is sent.

@@ -119,6 +119,8 @@ export const LIGHT_SCRIPT = String.raw`
   function apply(settings) {
     var s = settings || read();
     var p = !settings && previewMode();
+    // The night screen is always red: it is opened in the dark.
+    if (!settings && location.pathname === '/night') p = 'red';
     if (p) s = { mode: p, city: s.city };
     var mode = resolve(Date.now(), s);
     document.documentElement.setAttribute('data-mode', mode);

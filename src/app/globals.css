@@ -101,3 +101,11 @@
 /* The small-hours view: only the night section, until the reader asks for more. */
 html[data-nightview] #main > :not(article),
 html[data-nightview] #main article > :not(#wake) { display: none; }
+
+/* Print: the page's own content only, in ink on white. */
+@media print {
+  html { --rys-canvas: 255 255 255; --rys-surface: 255 255 255; --rys-ink: 0 0 0; --rys-muted: 60 60 60; --rys-line: 200 200 200; }
+  header > a, header [data-light-control], footer, nav, #next, .rys-noprint, img, iframe { display: none !important; }
+  section { break-inside: avoid-page; }
+  a { color: inherit !important; }
+}

@@ -1,20 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { DescentDiagram } from '@/components/DescentDiagram';
 import { WindDownChecklist } from '@/components/WindDownChecklist';
-import { ShareButton } from '@/components/ShareButton';
 import { NightBar } from '@/components/NightBar';
 import { AudioPlayer } from '@/components/AudioPlayer';
-import { SIGNUP_URL, FULL_PACK_URL } from '@/content/links';
-import { Tier, TierLegend } from '@/components/Tier';
+import { Tier } from '@/components/Tier';
+import { hasAudio } from '@/lib/files';
 import type React from "react";
-import { Opener } from '@/components/Opener';
+import { PageTop, Band, MediaSlot, FullPackBand, NextBand, ClaimsBox } from '@/components/Page';
 import { TonightLine } from '@/components/TonightLine';
 import { LightPair } from '@/components/LightPair';
-import { IconGetUp, IconLowLight, IconClockAway, IconCalm, IconDecline } from '@/components/WakeIcons';
-import { existsSync } from 'node:fs';
-import path from 'node:path';
+import { WAKE } from '@/content/wake';
 
 export const metadata: Metadata = { title: 'The evening wind-down' };
 
@@ -41,77 +37,11 @@ const SOURCES = [
   },
 ];
 
-const hasImage = (slug: string) => existsSync(path.join(process.cwd(), 'public', 'img', `${slug}.jpg`));
-const hasAudio = (name: string) => existsSync(path.join(process.cwd(), 'public', 'audio', name));
-
-const WAKE: { icon: React.ReactNode; title: string; text: React.ReactNode; extra?: React.ReactNode; tier?: 'established' | 'observation' }[] = [
-  {
-    icon: <IconGetUp />,
-    title: 'Don’t fight it lying there',
-    text: 'Awake and not drifting off after twenty minutes or so? Get up. Lying awake rehearses the habit that bed is for thinking. Back to bed when you feel sleepy.',
-    tier: 'established',
-  },
-  {
-    icon: <IconLowLight />,
-    title: 'Keep the light warm and low',
-    text: 'A dull book in another room, no overhead lights, no bathroom floodlight.',
-  },
-  {
-    icon: <IconClockAway />,
-    title: 'Stop checking the clock',
-    text: 'Turn it away. Knowing the time only adds arithmetic and dread.',
-    extra: <>Do <strong className="font-semibold">not</strong> give in to the temptation to touch your phone!</>,
-  },
-  {
-    icon: <IconCalm />,
-    title: 'Take the drama out',
-    text: '“I’m awake, my sleep is lighter now, I’ll be sleepy again shortly” is true, and it keeps the wake small.',
-  },
-  {
-    icon: <IconDecline />,
-    title: 'Decline the invitation to think',
-    text: 'The brain has learned that 3am is productive. Declining the meeting, night after night, is how the booking eventually lapses.',
-    tier: 'observation',
-  },
-];
-
-/** A full-width band, so each part of the page sits in its own light. */
-function Band({ tone, children, id, label }: { tone: 'plain' | 'soft' | 'deep'; children: React.ReactNode; id?: string; label: string }) {
-  const bg = {
-    plain: '',
-    soft: 'bg-surface border-y border-line',
-    deep: 'bg-[rgb(var(--rys-ornament)/0.16)]',
-  }[tone];
-  return (
-    <section id={id} aria-labelledby={`${id ?? label}-h`} className={`scroll-mt-4 ${bg}`}>
-      <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-16">{children}</div>
-    </section>
-  );
-}
-
-function AudioSlot({ title, length, when }: { title: string; length: string; when: string }) {
-  return (
-    <div className="rounded-2xl border border-dashed border-line px-4 py-4">
-      <span className="block font-serif text-[1.3rem] leading-tight text-ink">{title}</span>
-      <span className="block text-[0.9rem] text-muted">{length}. {when}</span>
-    </div>
-  );
-}
 
 export default function WindDownPage() {
   return (
     <>
-      <Opener slug="lamp-bedroom" />
-      <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-5 py-2 sm:px-8">
-        <p className="text-[0.8rem] tracking-wide text-muted">
-          With{' '}
-          <a href="https://stevenboothacupuncture.com.au" className="text-gold">Steven Allan Booth, Qualified Acupuncture Practitioner</a>
-          , Byron Bay, Australia
-        </p>
-        <p className="text-[0.85rem] text-muted">
-          Sent this by a friend? <a href={SIGNUP_URL} className="text-gold">The full reset is free: five days, six emails.</a>
-        </p>
-      </div>
+      <PageTop image="lamp-bedroom" />
 
       <article>
         <header className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
@@ -137,7 +67,7 @@ export default function WindDownPage() {
                 and screen-free, overhead lights off first.
               </p>
               <p className="mt-3 text-muted">
-                How much morning light, and how to fit it in, is <Link href="/#day-3" className="text-gold">tomorrow&rsquo;s page</Link>.
+                How much morning light, and how to fit it in, is <Link href="/morning-light" className="text-gold">tomorrow&rsquo;s page</Link>.
               </p>
             </div>
             <LightPair evening="lamp-bedroom" morning="valley-mist" />
@@ -190,93 +120,21 @@ export default function WindDownPage() {
           <div className="mx-auto max-w-2xl">
             <h2 id="also-h" className="text-center text-[2rem]">Also on Day 2</h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <AudioSlot title="The six-minute re-settle" length="About 6 minutes, in Steven’s voice" when="For bedtime, or for when you wake." />
-              <div id="day-2-log" className="scroll-mt-4 rounded-2xl border border-dashed border-line px-4 py-4">
+              <MediaSlot kind="audio" title="The six-minute re-settle" length="about 6 minutes, in Steven’s own voice" when="For bedtime, or for when you wake." id="day-2-audio" />
+              <Link href="/log" id="day-2-log" className="scroll-mt-4 rounded-2xl border border-line bg-surface px-4 py-4 no-underline">
                 <span className="block font-serif text-[1.3rem] leading-tight text-ink">The two-week sleep log</span>
                 <span className="mt-1 block text-[0.95rem] text-muted">
-                  One short entry a night, kept on this device. On Day 5 you&rsquo;ll see what to do with it.
+                  One short entry a night, kept on this device. Start it tonight.
                 </span>
-              </div>
-            </div>
-          </div>
-        </Band>
-
-        <Band tone="soft" id="full-pack" label="pack">
-          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
-            {hasImage('full-pack') ? (
-              <Image src="/img/full-pack.jpg" alt="" width={1800} height={1350} sizes="(min-width: 768px) 460px, 100vw" className="rys-image block aspect-[4/3] h-auto w-full rounded-2xl object-cover" />
-            ) : null}
-            <div>
-              <h2 id="pack-h" className="text-[1.9rem]">For the nights after the reset</h2>
-              <p className="mt-3 max-w-prose">
-                The Full Pack is the rest of what Steven gives people in clinic: the full sleep meditation in his voice,
-                the longer read on why 3am wakes people, the practical strategies, straight answers to the questions he
-                is asked most, and the organ clock.
-              </p>
-              <Link
-                href={FULL_PACK_URL}
-                className="mt-6 inline-flex min-h-[var(--rys-touch)] items-center justify-center rounded-full border border-ink px-6 text-ink no-underline"
-              >
-                See the Full Pack, $29 AUD
+                <span className="mt-2 block text-gold">Open the log</span>
               </Link>
             </div>
           </div>
         </Band>
 
-        <Band tone="plain" id="next" label="next">
-          <div className="mx-auto flex max-w-2xl flex-col items-center gap-2 text-center">
-            <h2 id="next-h" className="sr-only">Where next</h2>
-            <Link
-              href="/#day-3"
-              className="rys-primary inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full bg-ink px-8 text-[1.05rem] text-canvas no-underline sm:w-auto"
-            >
-              Next: Day 3, morning light
-            </Link>
-            <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center justify-center px-4 text-muted">
-              Back to all five days
-            </Link>
-            <p className="mt-8 text-muted">Know someone who needs to reset their sleep?</p>
-            <ShareButton />
-          </div>
-        </Band>
-
-        <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8" aria-labelledby="claims-h">
-          <div className="mx-auto max-w-2xl rounded-2xl border border-line bg-surface px-5 py-5 sm:px-7">
-            <h2 id="claims-h" className="text-[1.8rem]">Claims and References</h2>
-            <details className="group mt-1">
-              <summary className="flex min-h-[var(--rys-touch)] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <span className="text-muted">How sure is each line, and the sources</span>
-                <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-ink px-4 py-1.5 text-[0.95rem] text-ink">
-                  <span className="group-open:hidden">Show</span>
-                  <span className="hidden group-open:inline">Hide</span>
-                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className="transition-transform group-open:rotate-180 motion-reduce:transition-none">
-                    <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </summary>
-              <div className="pb-2 pt-4">
-                <p className="max-w-prose text-[0.95rem] text-muted">
-                  Every claim carries one of these marks, so you know which ground you are standing on.
-                </p>
-                <div className="mt-5"><TierLegend kinds={['established', 'observation', 'synthesis']} /></div>
-
-                <h3 className="mt-8 text-[1.25rem]">Sources checked for this page</h3>
-                <ol className="mt-3 space-y-3 text-[0.9rem] leading-snug text-muted">
-                  {SOURCES.map((s) => (
-                    <li key={s.href}>
-                      <span className="text-ink">{s.for}.</span> {s.cite}{' '}
-                      <a href={s.href} className="text-gold" rel="noreferrer">Read it</a>
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-6 max-w-prose text-[0.9rem] text-muted">
-                  If sleep stays hard for weeks, or something here does not suit your health, bring this up with your
-                  primary care provider.
-                </p>
-              </div>
-            </details>
-          </div>
-        </section>
+        <FullPackBand />
+        <NextBand day={2} />
+        <ClaimsBox sources={SOURCES} kinds={['established', 'observation', 'synthesis']} />
       </article>
     </>
   );
