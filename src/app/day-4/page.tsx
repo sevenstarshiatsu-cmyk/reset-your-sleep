@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ESSAY_011_URL } from '@/content/links';
 import { PageTop, DayHeader, Band, TonightCard, NextBand } from '@/components/Page';
 
 export const metadata: Metadata = { title: 'Is there something I can take?' };
@@ -61,10 +62,11 @@ export default function Day4() {
               <Link href="/log" className="mt-4 inline-flex min-h-[var(--rys-touch)] items-center text-gold">Open the log</Link>
             </div>
           </div>
-          <div className="mt-10 max-w-2xl rounded-2xl border border-dashed border-line px-4 py-4">
+          <a href={ESSAY_011_URL} className="mt-10 block max-w-2xl rounded-2xl border border-line bg-surface px-4 py-4 no-underline">
             <span className="block font-serif text-[1.3rem] leading-tight text-ink">The longer, honest answer</span>
-            <span className="block text-[0.9rem] text-muted">&ldquo;The Chemistry of a Quieter Night&rdquo;, on the Steven Booth Journal. Link goes here.</span>
-          </div>
+            <span className="block text-[0.9rem] text-muted">&ldquo;The Chemistry of a Quieter Night&rdquo;, on the Steven Booth Journal.</span>
+            <span className="mt-1 block text-gold">Read the essay</span>
+          </a>
         </Band>
 
         <NextBand day={4} />

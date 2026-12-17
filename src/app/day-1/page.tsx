@@ -4,6 +4,7 @@ import { Tier, TierLegend } from '@/components/Tier';
 import { OrganClock } from '@/components/OrganClock';
 import { NightShape } from '@/components/NightShape';
 import { DAYS } from '@/content/days';
+import { ESSAY_007_URL } from '@/content/links';
 
 export const metadata: Metadata = { title: 'Two maps of one night' };
 
@@ -69,10 +70,11 @@ export default function Day1() {
             </div>
             <div className="self-start space-y-3">
               <MediaSlot kind="video" title="Welcome, and the hour of the Liver" length="about 75 seconds" when="Steven, on camera." />
-              <div className="rounded-2xl border border-dashed border-line px-4 py-4">
+              <a href={ESSAY_007_URL} className="block rounded-2xl border border-line bg-canvas px-4 py-4 no-underline">
                 <span className="block font-serif text-[1.3rem] leading-tight text-ink">The essay the reset grew out of</span>
-                <span className="block text-[0.9rem] text-muted">&ldquo;The Hour of the Liver&rdquo;, on the Steven Booth Journal. Link goes here.</span>
-              </div>
+                <span className="block text-[0.9rem] text-muted">&ldquo;The Hour of the Liver&rdquo;, on the Steven Booth Journal.</span>
+                <span className="mt-1 block text-gold">Read the essay</span>
+              </a>
             </div>
           </div>
         </Band>

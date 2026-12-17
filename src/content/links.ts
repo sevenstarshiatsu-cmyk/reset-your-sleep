@@ -4,3 +4,7 @@ export const SIGNUP_URL = '/#join';
 // FULL_PACK: the Kit Commerce product page once it exists.
 export const FULL_PACK_URL = '/day-5#full-pack';
 export const CLINIC_URL = 'https://stevenboothacupuncture.com.au';
+// Journal essays. Squarespace makes the slug from the title, so set these
+// exact slugs when publishing 007 and 011, or update them here.
+export const ESSAY_007_URL = 'https://www.stevenboothacupuncture.com.au/journal/the-hour-of-the-liver';
+export const ESSAY_011_URL = 'https://www.stevenboothacupuncture.com.au/journal/the-chemistry-of-a-quieter-night';
