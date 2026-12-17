@@ -3,7 +3,7 @@
 // the saved copy when there is not. Photos, audio and build files: the saved
 // copy first. Nothing is sent anywhere; this only stores what was loaded.
 const CACHE = 'rys-v2';
-const PRECACHE = ['/wind-down', '/', '/zones.json', '/icon-192.png', '/audio/wind-down.mp3'];
+const PRECACHE = ['/wind-down', '/', '/zones.json', '/icon-192.png', '/audio/wind-down-2.mp3'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

@@ -152,10 +152,10 @@ export default function WindDownPage() {
                 Four moments, timed from your bedtime. Tick each as you go and it folds away, so the evening closes
                 behind you. Tap &ldquo;Why&rdquo; for the reason behind any step. The list is a reminder, not a score.
               </p>
-              {hasAudio('wind-down.mp3') ? (
+              {hasAudio('wind-down-2.mp3') ? (
                 <div className="mt-6 max-w-md">
                   <AudioPlayer
-                    src="/audio/wind-down.mp3"
+                    src="/audio/wind-down-2.mp3"
                     title="Listen instead"
                     note="The wind-down, spoken. About two and a half minutes. Read by an AI copy of Steven’s voice."
                   />
