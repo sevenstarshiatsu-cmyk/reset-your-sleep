@@ -134,3 +134,15 @@ html[data-subscriber] .rys-newcomer { display: none !important; }
 .rys-sheet::backdrop { background: rgb(0 0 0 / 0.5); }
 @media (min-width: 640px) { .rys-menu { width: 28rem; margin-left: auto; } }
 html:has(dialog[open]) { overflow: hidden; }
+
+/* Buttons and menu rows fill softly under a pointer. Touch screens skip it. */
+.rys-hover { transition: background-color 180ms ease, border-color 180ms ease; }
+@media (hover: hover) {
+  .rys-hover:hover { background-color: rgb(var(--rys-ornament) / 0.2); }
+  .rys-light:hover { color: rgb(var(--rys-ink)); background-color: rgb(var(--rys-ornament) / 0.2); }
+}
+.rys-hover:active { background-color: rgb(var(--rys-ornament) / 0.32); }
+.rys-light:has(:checked) { background-color: rgb(var(--rys-ornament)); color: rgb(28 23 18); }
+[data-mode='red'] .rys-light:has(:checked) { color: rgb(0 0 0); }
+.rys-light:has(:focus-visible) { outline: 2px solid rgb(var(--rys-gold)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .rys-hover { transition: none; } }

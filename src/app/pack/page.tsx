@@ -117,7 +117,7 @@ export default function PackHome() {
         <section className="mx-auto max-w-5xl px-5 py-12 sm:px-8" aria-labelledby="account-h">
           <h2 id="account-h" className="sr-only">Help and signing out</h2>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-muted">
+            <p className="text-muted [overflow-wrap:anywhere]">
               Something not working? Write to <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold">{CONTACT_EMAIL}</a>.
             </p>
             {mode !== 'closed' ? (

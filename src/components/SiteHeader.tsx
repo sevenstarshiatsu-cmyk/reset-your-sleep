@@ -5,32 +5,37 @@ import { usePathname } from 'next/navigation';
 import { LightControl } from './LightControl';
 import { SiteMenu } from './SiteMenu';
 
-// The two red pages are opened in the dark, so they carry no menu.
+// The two red pages are opened in the dark, so they carry no
+// menu and no light switch: they are always red.
 const BARE = ['/night', '/pack/3am'];
 
-const link = 'inline-flex min-h-[var(--rys-touch)] items-center text-[0.95rem] no-underline hover:text-gold aria-[current=page]:underline';
+// Quiet until pointed at. The current page stays filled in, and the Full Pack
+// keeps an outline so the paid part always reads as its own thing.
+const link = 'rys-hover inline-flex min-h-[2.5rem] items-center whitespace-nowrap rounded-full border px-3.5 text-[0.95rem] no-underline aria-[current=page]:border-line aria-[current=page]:bg-surface';
+const plain = `${link} border-transparent text-ink`;
+const pack = `${link} border-gold aria-[current=page]:!border-gold text-gold`;
 
 export function SiteHeader() {
   const path = usePathname();
   const bare = BARE.includes(path);
-  const here = (href: string) => (path === href ? ('page' as const) : undefined);
+  const here = (href: string) => ((href === '/pack' ? path.startsWith('/pack') : path === href) ? ('page' as const) : undefined);
   return (
     <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 pb-2 pt-4 sm:px-8">
-      <Link href="/" className="whitespace-nowrap font-serif text-[1.35rem] leading-none text-ink no-underline">
+      <Link href="/" className="font-serif text-[1.3rem] min-[375px]:whitespace-nowrap sm:text-[1.35rem] leading-none text-ink no-underline">
         Reset Your Sleep
       </Link>
       {bare ? null : (
-        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
-          <Link href="/" aria-current={here('/')} className={`${link} text-ink`}>The five days</Link>
-          <Link href="/log" aria-current={here('/log')} className={`${link} text-ink`}>Sleep log</Link>
-          <Link href="/night" className={`${link} text-ink`}>Awake in the night</Link>
-          <Link href="/full-pack" aria-current={here('/full-pack')} className={`${link} rys-not-owner text-gold`}>The Full Pack</Link>
-          <Link href="/pack" aria-current={here('/pack')} className={`${link} rys-owner text-gold`}>Your Full Pack</Link>
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <Link href="/" aria-current={here('/')} className={plain}>The five days</Link>
+          <Link href="/log" aria-current={here('/log')} className={plain}>Sleep log</Link>
+          <Link href="/night" className={plain}>Awake in the night</Link>
+          <Link href="/full-pack" aria-current={here('/full-pack')} className={`${pack} rys-not-owner`}>The Full Pack</Link>
+          <Link href="/pack" aria-current={here('/pack')} className={`${pack} rys-owner`}>Your Full Pack</Link>
         </nav>
       )}
-      <div className="flex shrink-0 items-center gap-2.5">
+      <div className="flex shrink-0 items-center gap-2">
         {bare ? null : <div className="lg:hidden"><SiteMenu /></div>}
-        <LightControl />
+        {bare ? null : <LightControl />}
       </div>
     </header>
   );

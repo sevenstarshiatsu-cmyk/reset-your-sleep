@@ -6,8 +6,8 @@ and the paid Full Pack. One small, carefully made site that dims with the dusk.
 ## Principles
 
 - **It practises what it teaches.** Four light modes (day, dusk, night, red).
-  By default the mode follows the evening for a city the reader picks; it can
-  always be set by hand. No pure white or blue-leaning colour after dusk.
+  Every visit starts in the mode that matches the device's clock. A Day, Dusk,
+  Night switch changes it by hand for that visit, eight hours at most. No pure white or blue-leaning colour after dusk.
   `?light=night` previews a mode without saving it.
 - **Nothing the reader enters leaves the device.** Ticks, bedtimes, logs and
   check-ins live in `localStorage`. No accounts for reading, no analytics,

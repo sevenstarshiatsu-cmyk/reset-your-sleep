@@ -3,9 +3,11 @@
  * first paint, so a reader who opens the companion at 3am never sees a flash
  * of cream. It also defines window.__rys for the mode control to reuse.
  *
- * Nothing here asks for location. The reader picks a city (or the device
- * clock); sunrise and sunset are computed on the device from that city's
- * coordinates. The choice is kept in localStorage under "rys:light".
+ * Every visit starts in the mode that matches the device's clock: day, dusk,
+ * night, then red late at night. Nothing asks for location; sunrise and sunset
+ * are computed on the device from its time zone. The reader can pick another
+ * mode by hand. That choice lasts for the visit, eight hours at most, and is
+ * kept in sessionStorage under "rys:light".
  */
 export const LIGHT_SCRIPT = String.raw`
 (function () {
@@ -104,8 +106,28 @@ export const LIGHT_SCRIPT = String.raw`
     return 'red';
   }
 
+  var HOLD = 8 * 3600000;
   function read() {
-    try { return JSON.parse(localStorage.getItem('rys:light') || '{}') || {}; } catch (e) { return {}; }
+    try {
+      var s = JSON.parse(sessionStorage.getItem('rys:light') || 'null');
+      if (s && (s.mode === 'day' || s.mode === 'dusk' || s.mode === 'night') && Date.now() < s.until) return s;
+      sessionStorage.removeItem('rys:light');
+      localStorage.removeItem('rys:light'); // choices saved by the earlier switch
+    } catch (e) {}
+    return {};
+  }
+
+  // The switch has three positions; night covers the late red light too.
+  // Picking the one the clock would pick hands control back to the clock.
+  function choose(mode) {
+    var clock = resolve(Date.now(), {});
+    var next = {};
+    if (mode !== (clock === 'red' ? 'night' : clock)) next = { mode: mode, until: Date.now() + HOLD };
+    try {
+      if (next.mode) sessionStorage.setItem('rys:light', JSON.stringify(next));
+      else sessionStorage.removeItem('rys:light');
+    } catch (e) {}
+    return apply(next);
   }
 
   // ?light=night (or day, dusk, red) previews one mode without saving it.
@@ -150,7 +172,7 @@ export const LIGHT_SCRIPT = String.raw`
     } catch (e) {}
   }
 
-  window.__rys = { tz: tz, zoneCoords: zoneCoords, CITIES: CITIES, sunTimes: sunTimes, schedule: schedule, resolve: resolve, read: read, apply: apply };
+  window.__rys = { tz: tz, zoneCoords: zoneCoords, CITIES: CITIES, sunTimes: sunTimes, schedule: schedule, resolve: resolve, read: read, choose: choose, apply: apply };
   apply();
   nightView();
 })();

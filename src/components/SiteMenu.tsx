@@ -12,21 +12,18 @@ const TOOLS = [
   { href: '/morning-light#timer', title: 'Morning light timer' },
 ];
 
-const row = 'flex min-h-[var(--rys-touch)] items-center gap-4 text-ink no-underline aria-[current=page]:text-gold';
+const row = 'rys-hover -mx-3 flex rounded-xl px-3 min-h-[var(--rys-touch)] items-center gap-4 text-ink no-underline aria-[current=page]:text-gold';
 
 /** The phone and tablet menu: every free page, the tools, and the way to the pack. */
 export function SiteMenu() {
   const ref = useRef<HTMLDialogElement>(null);
   const path = usePathname();
-  const [byHand, setByHand] = useState(false);
   const [last, setLast] = useState<{ href: string; title: string } | null>(null);
 
   const close = () => ref.current?.close();
   useEffect(() => { ref.current?.close(); }, [path]);
 
   function open() {
-    const mode = window.__rys?.read().mode;
-    setByHand(Boolean(mode) && mode !== 'auto');
     try {
       const l = JSON.parse(localStorage.getItem(LAST_PIECE_KEY) || 'null');
       setLast(l && typeof l.title === 'string' && /^\/pack\/[a-z0-9-]+$/.test(l.href) ? l : null);
@@ -36,7 +33,7 @@ export function SiteMenu() {
 
   return (
     <>
-      <button type="button" onClick={open} aria-haspopup="dialog" className="min-h-[var(--rys-touch)] rounded-full border border-ink px-4 text-[0.95rem] text-ink">
+      <button type="button" onClick={open} aria-haspopup="dialog" className="rys-hover min-h-[var(--rys-touch)] rounded-full border border-ink px-4 text-[0.95rem] text-ink">
         Menu
       </button>
       <dialog ref={ref} aria-label="Menu" className="rys-menu" onClick={(e) => { if (e.target === ref.current) close(); }}>
@@ -65,15 +62,6 @@ export function SiteMenu() {
                 </li>
               ))}
             </ul>
-            {byHand ? (
-              <button
-                type="button"
-                onClick={() => { window.dispatchEvent(new Event('rys:follow-evening')); setByHand(false); }}
-                className="mt-3 flex min-h-[var(--rys-touch)] w-full items-center border-t border-line pt-2 text-left text-gold underline decoration-1 underline-offset-4"
-              >
-                Let the light follow the evening again
-              </button>
-            ) : null}
           </nav>
           <div className="rys-mast mt-auto px-5 py-5 sm:px-8">
             <div className="rys-not-owner">
