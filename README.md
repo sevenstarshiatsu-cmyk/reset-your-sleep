@@ -35,3 +35,29 @@ src/app/wind-down             Day 2 pilot: reading page + tonight's checklist
 ## Commands
 
 `npm run dev`, `npm run build`, `npm test` (sunset maths), `npm run typecheck`.
+
+## The Full Pack (paid area)
+
+Everything under `/pack` is for people who bought the Full Pack. `src/middleware.ts` guards those pages and the two downloads in `public/pack/`.
+
+| State | When | What a visitor gets |
+| --- | --- | --- |
+| open | no `PACK_SESSION_SECRET`, not production | The pack, with no sign-in. Previews stay easy to review. |
+| gated | `PACK_SESSION_SECRET` is set | The sign-in page, until they hold a valid session. |
+| closed | production with no secret | The sign-in page saying the pack is not open yet. |
+
+Sign-in: the buyer types their email at `/pack/sign-in`. `/api/pack/request` asks Kit whether that address carries the buyer tag and, if so, sends a link through Resend. The link (30 minutes) sets a cookie that lasts 90 days and holds an expiry date and a signature, nothing about the person. The site stores no addresses. The fallback is one unlisted link, `/pack?key=…`, for Kit Commerce's "Go to URL" after purchase.
+
+Environment variables (Vercel, Production and Preview):
+
+| Name | Needed | What it is |
+| --- | --- | --- |
+| `PACK_SESSION_SECRET` | yes | A long random string. Signs links and sessions. Changing it signs everyone out. |
+| `KIT_API_KEY` | for email sign-in | A Kit v4 API key. |
+| `RESEND_API_KEY` | for email sign-in | A Resend key allowed to send from the clinic domain. |
+| `PACK_ACCESS_KEY` | optional | The unlisted fallback key. |
+| `KIT_BUYER_TAG` | optional | Defaults to `rys-buyer`. |
+| `PACK_FROM` | optional | The From line of the sign-in email. |
+| `PACK_ORIGIN` | optional | The site's address in the emailed link, if it should differ from the request's. |
+
+Content lives in `src/content/` (`pack.ts` for the order, `answered.tsx`, `menu.ts`, `patterns.ts`, `sources.ts`). The planner, tracker and "which sounds like yours" keep what the reader enters in `localStorage` under `rys:pack:*` and send nothing. The recordings page plays a file as soon as it is in `public/audio/` under the name listed in `src/app/pack/listen/page.tsx`. `node scripts/make-wallpaper.mjs` redraws the phone wallpaper.

@@ -119,8 +119,9 @@ export const LIGHT_SCRIPT = String.raw`
   function apply(settings) {
     var s = settings || read();
     var p = !settings && previewMode();
-    // The night screen is always red: it is opened in the dark.
-    if (!settings && location.pathname === '/night') p = 'red';
+    // The night screen and the pack's 3am card are always red: they are
+    // opened in the dark.
+    if (!settings && (location.pathname === '/night' || location.pathname === '/pack/3am')) p = 'red';
     if (p) s = { mode: p, city: s.city };
     var mode = resolve(Date.now(), s);
     document.documentElement.setAttribute('data-mode', mode);
