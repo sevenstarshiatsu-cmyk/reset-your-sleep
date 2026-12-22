@@ -68,7 +68,7 @@
 
 /* Paper: anyone who wants it can save a clean PDF from the browser. */
 @media print {
-  :root, [data-mode] {
+  :root, [data-mode], [data-mode] :is(.rys-mast, .rys-cell) {
     --rys-canvas: 255 255 255;
     --rys-surface: 255 255 255;
     --rys-ink: 0 0 0;
@@ -109,3 +109,28 @@ html[data-nightview] #main article > :not(#wake) { display: none; }
   section { break-inside: avoid-page; }
   a { color: inherit !important; }
 }
+
+/* Lines that differ by reader (see lib/owner.ts). The offer is for people
+   without the pack; the friend line is for people Steven has not emailed. */
+html:not([data-owner]) .rys-owner { display: none !important; }
+html[data-owner] .rys-not-owner,
+html[data-owner] .rys-newcomer,
+html[data-subscriber] .rys-newcomer { display: none !important; }
+
+/* The menu fills a phone and is a side sheet on a tablet; Contents rises from the foot. */
+.rys-menu,
+.rys-sheet {
+  color: rgb(var(--rys-ink));
+  background: rgb(var(--rys-canvas));
+  border: 0;
+  padding: 0;
+  margin: 0;
+  overscroll-behavior: contain;
+}
+.rys-menu { width: 100%; max-width: none; height: 100dvh; max-height: none; overflow-y: auto; }
+.rys-sheet { position: fixed; inset: auto 0 0; width: 100%; max-width: 28rem; max-height: 85dvh; border-radius: 1rem 1rem 0 0; margin-inline: auto; }
+.rys-menu > div { min-height: 100%; }
+.rys-menu::backdrop,
+.rys-sheet::backdrop { background: rgb(0 0 0 / 0.5); }
+@media (min-width: 640px) { .rys-menu { width: 28rem; margin-left: auto; } }
+html:has(dialog[open]) { overflow: hidden; }

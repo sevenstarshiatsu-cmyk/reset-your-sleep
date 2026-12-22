@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import type React from 'react';
 import Link from 'next/link';
+import { Contents } from '@/components/Contents';
 import { Band, ClaimsBox, SectionHead } from '@/components/Page';
-import { PackTop, PackHeader, PackNext, PackFoot, Box, Points, Ground } from '@/components/Pack';
+import { PackHeader, PackNext, PackFoot, Box, Points, Ground } from '@/components/Pack';
 import { Tier } from '@/components/Tier';
 import { PickTwo } from '@/components/PickTwo';
 import { nextPiece } from '@/content/pack';
@@ -27,7 +28,7 @@ const SOURCES = [
   src('alcohol', 'Alcohol and the second half of the night'),
 ];
 
-const CHAPTERS = [
+const CHAPTERS: [string, string][] = [
   ['#menu', 'Pick two'],
   ['#light', 'Evening light'],
   ['#sugar', 'Blood sugar'],
@@ -52,9 +53,8 @@ function Part({ label, children }: { label: string; children: React.ReactNode })
 export default function Strategies() {
   return (
     <>
-      <PackTop image="linen-window" />
       <article>
-        <PackHeader
+        <PackHeader image="linen-window" adds="Goes further than Days 2 and 3 of the free reset, with the reasons behind each step, and adds blood sugar, temperature and racing thoughts."
           title="Sleep Hygiene and Behavioural Strategies"
           when="Next week"
           lede="The practical layer. Why 3am explains the causes; this one is the doing."
@@ -67,11 +67,7 @@ export default function Strategies() {
               </p>
             </Box>
           </div>
-          <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
-            {CHAPTERS.map(([href, label]) => (
-              <a key={href} href={href} className="inline-flex min-h-[var(--rys-touch)] items-center rounded-full border border-line px-4 text-[0.95rem] text-ink no-underline">{label}</a>
-            ))}
-          </nav>
+          <Contents chapters={CHAPTERS} />
         </PackHeader>
 
         <Band tone="soft" id="menu" label="menu">

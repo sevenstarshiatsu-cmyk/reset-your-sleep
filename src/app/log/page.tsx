@@ -10,7 +10,7 @@ export default function LogPage() {
     <>
       <PageTop image="notebook-lamp" />
       <article>
-        <DayHeader day={2} title="Two weeks of noticing" lede="One line a night. Start tonight. On Day 5 you will see what to do with it.">
+        <DayHeader label="Your sleep log. The five days:" title="Two weeks of noticing" lede="One line a night. Start tonight. On Day 5 you will see what to do with it.">
           <p className="mt-6 max-w-prose">
             Rough is fine and guessed times are fine: we are looking for the shape of a pattern, not precision. Not
             just when you woke, but how. Everything stays in this browser on this device.
@@ -50,7 +50,7 @@ export default function LogPage() {
           </div>
         </Band>
 
-        <NextBand day={2} next={{ href: '/wind-down', label: 'Back to tonight’s wind-down' }} />
+        <NextBand next={{ href: '/wind-down', label: 'Back to tonight’s wind-down' }} />
       </article>
     </>
   );

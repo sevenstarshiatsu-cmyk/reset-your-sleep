@@ -54,7 +54,15 @@ export function LightControl() {
     }
     document.documentElement.setAttribute('data-mode-ready', '');
     const t = window.setInterval(() => setShown(rys.apply()), 60_000);
-    return () => window.clearInterval(t);
+    // The menu offers "follow the evening" on phones, where the header is short.
+    const follow = () => {
+      const next: Settings = { mode: 'auto' };
+      setSettings(next);
+      try { localStorage.setItem('rys:light', JSON.stringify(next)); } catch { /* private mode */ }
+      setShown(rys.apply(next));
+    };
+    window.addEventListener('rys:follow-evening', follow);
+    return () => { window.clearInterval(t); window.removeEventListener('rys:follow-evening', follow); };
   }, []);
 
   function save(next: Settings) {
@@ -72,7 +80,7 @@ export function LightControl() {
         <button
           type="button"
           onClick={() => save({ mode: 'auto' })}
-          className="min-h-[var(--rys-touch)] text-[0.85rem] text-gold underline decoration-1 underline-offset-4"
+          className="hidden min-h-[var(--rys-touch)] whitespace-nowrap text-[0.85rem] text-gold underline decoration-1 underline-offset-4 lg:inline"
         >
           Follow the evening
         </button>

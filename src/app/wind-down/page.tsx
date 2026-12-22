@@ -7,7 +7,8 @@ import { AudioPlayer } from '@/components/AudioPlayer';
 import { Tier } from '@/components/Tier';
 import { hasAudio } from '@/lib/files';
 import type React from "react";
-import { PageTop, Band, MediaSlot, FullPackBand, NextBand, ClaimsBox } from '@/components/Page';
+import { PageTop, Band, MediaSlot, NextBand, ClaimsBox } from '@/components/Page';
+import { DayStrip } from '@/components/DayStrip';
 import { TonightLine } from '@/components/TonightLine';
 import { LightPair } from '@/components/LightPair';
 import { Box } from '@/components/Pack';
@@ -50,11 +51,8 @@ export default function WindDownPage() {
 
       <article>
         <header className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
-          <nav aria-label="The reset" className="flex flex-wrap items-center justify-between gap-x-4 text-[0.95rem]">
-            <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">All five days</Link>
-            <span className="text-muted">Day 2</span>
-          </nav>
-          <h1 className="mt-1 max-w-[14ch] text-[2.9rem] sm:text-[4.25rem]">The evening wind-down</h1>
+          <DayStrip day={2} />
+          <h1 className="mt-6 max-w-[14ch] text-[2.9rem] sm:text-[4.25rem]">The evening wind-down</h1>
           <p className="mt-5 max-w-prose font-serif text-[1.45rem] italic leading-snug text-muted sm:text-[1.6rem]">
             Falling asleep is not a switch. It is a descent, and it starts about ninety minutes before bed.
           </p>
@@ -158,7 +156,6 @@ export default function WindDownPage() {
           </div>
         </Band>
 
-        <FullPackBand />
         <NextBand day={2} />
         <ClaimsBox sources={SOURCES} kinds={['established', 'observation', 'synthesis', 'contested']} />
       </article>

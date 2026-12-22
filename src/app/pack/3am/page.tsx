@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PackMark } from '@/components/PackMark';
 import { BreathGuide } from '@/components/BreathGuide';
 
 export const metadata: Metadata = { title: 'The 3am card' };
@@ -18,6 +19,7 @@ const HOW = [
 export default function ThreeAmCard() {
   return (
     <article className="mx-auto max-w-2xl px-5 pb-16 pt-8 sm:px-8">
+      <PackMark />
       <h1 className="text-[2.4rem] sm:text-[3rem]">It is the small hours. Your sleep is lighter now.</h1>
       <p className="mt-4 font-serif text-[1.35rem] italic leading-snug text-muted">
         Nothing is wrong. You were easy to nudge, and something nudged you. You will be sleepy again shortly.

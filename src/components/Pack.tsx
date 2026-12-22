@@ -1,42 +1,49 @@
 import Link from 'next/link';
 import type React from 'react';
-import { Opener } from './Opener';
+import Image from 'next/image';
+import { PackMark } from './PackMark';
 import { Band } from './Page';
 import { CLINIC_URL } from '@/content/links';
+import { hasImage } from '@/lib/files';
 
-/** The opener photograph and byline for a page of the Full Pack. */
-export function PackTop({ image }: { image: string }) {
+/**
+ * The opening band of a pack page. The dark band and gold rule are what tell
+ * the paid pages from the free ones, in every light mode. `adds` says in one
+ * line how the piece differs from the free reset.
+ */
+export function PackHeader({ title, lede, when, image, adds, home, children }: { title: string; lede: React.ReactNode; when?: string; image: string; adds?: React.ReactNode; home?: boolean; children?: React.ReactNode }) {
   return (
     <>
-      <Opener slug={image} />
-      <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-5 py-2 sm:px-8">
-        <p className="text-[0.8rem] tracking-wide text-muted">
-          With{' '}
-          <a href={CLINIC_URL} className="text-gold">Steven Allan Booth</a>
-          , Byron Bay, Australia
-        </p>
-        <p className="text-[0.85rem] text-muted">Reset Your Sleep: the Full Pack</p>
-      </div>
+      <PackMark title={home ? undefined : title} />
+      <header className="rys-mast">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pb-8 pt-3 sm:px-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:pb-12 md:pt-6">
+          <div className="min-w-0">
+            <nav aria-label="The Full Pack" className="flex flex-wrap items-center justify-between gap-x-4 text-[0.95rem]">
+              <span className="text-gold">The Full Pack{when ? <span className="text-muted">{` · ${when}`}</span> : null}</span>
+              {home ? (
+                <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">The free reset</Link>
+              ) : (
+                <Link href="/pack" className="inline-flex min-h-[var(--rys-touch)] items-center text-gold">All pieces</Link>
+              )}
+            </nav>
+            <h1 className="mt-2 max-w-[16ch] text-[2.75rem] sm:text-[3.75rem]">{title}</h1>
+            <p className="mt-4 max-w-prose font-serif text-[1.4rem] italic leading-snug text-muted sm:text-[1.55rem]">{lede}</p>
+            <p className="mt-5 text-[0.8rem] tracking-wide text-muted">
+              With <a href={CLINIC_URL} className="text-gold">Steven Allan Booth</a>, Byron Bay, Australia
+            </p>
+          </div>
+          {hasImage(image) ? (
+            <Image src={`/img/${image}.jpg`} alt="" width={1024} height={688} sizes="(min-width: 768px) 400px, 1px" className="rys-image hidden aspect-[4/3] w-full rounded-2xl object-cover md:block" />
+          ) : null}
+        </div>
+      </header>
+      {adds || children ? (
+        <div className="mx-auto max-w-5xl px-5 pb-12 pt-6 sm:px-8 sm:pt-8">
+          {adds ? <p className="max-w-prose text-[0.95rem] text-muted">{adds}</p> : null}
+          {children}
+        </div>
+      ) : null}
     </>
-  );
-}
-
-/** Title block for a pack page: back link, when to read it, title, italic lede. */
-export function PackHeader({ title, lede, when, home, children }: { title: string; lede: React.ReactNode; when?: string; home?: boolean; children?: React.ReactNode }) {
-  return (
-    <header className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
-      <nav aria-label="The Full Pack" className="flex flex-wrap items-center justify-between gap-x-4 text-[0.95rem]">
-        {home ? (
-          <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">The free reset</Link>
-        ) : (
-          <Link href="/pack" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">The Full Pack</Link>
-        )}
-        {when ? <span className="text-muted">{when}</span> : null}
-      </nav>
-      <h1 className="mt-1 max-w-[16ch] text-[2.9rem] sm:text-[4.25rem]">{title}</h1>
-      <p className="mt-5 max-w-prose font-serif text-[1.45rem] italic leading-snug text-muted sm:text-[1.6rem]">{lede}</p>
-      {children}
-    </header>
   );
 }
 

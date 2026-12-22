@@ -4,6 +4,7 @@ import '@fontsource/cormorant-garamond/500-italic.css';
 import '@fontsource-variable/inter';
 import './globals.css';
 import { LIGHT_SCRIPT } from '@/lib/lightScript';
+import { READER_SCRIPT } from '@/lib/owner';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { Offline } from '@/components/Offline';
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Sets the light mode before first paint. Runs on the device only. */}
         <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: READER_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4">

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Band, MediaSlot, SectionHead } from '@/components/Page';
-import { PackTop, PackHeader, PackNext, PackFoot, Box } from '@/components/Pack';
+import { PackHeader, PackNext, PackFoot, Box } from '@/components/Pack';
 import { AudioPlayer } from '@/components/AudioPlayer';
 import { hasAudio } from '@/lib/files';
 import { nextPiece } from '@/content/pack';
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'The recordings' };
 const TRACKS = [
   { file: 'sleep-induction-meditation.mp3', title: 'Sleep Induction Meditation', length: 'the full version, in Steven’s own voice', when: 'In bed, lights off, nothing left to do.', note: 'Steven’s own voice. Lie down first.' },
   { file: 'settling-the-body.mp3', title: 'Settling the Body for Sleep', length: '12 to 15 minutes, in Steven’s own voice', when: 'A lying-down practice, crown to soles.', note: 'Steven’s own voice. Lie down first.' },
-  { file: 're-settle.mp3', title: 'The six-minute re-settle', length: 'about 6 minutes, in Steven’s own voice', when: 'For bedtime, or for when you wake.', note: 'Steven’s own voice. Phone face down.' },
+  { file: 're-settle.mp3', title: 'The six-minute re-settle', length: 'about 6 minutes, in Steven’s own voice', when: 'For bedtime, or for when you wake. Also in the free reset.', note: 'Steven’s own voice. Phone face down. Also in the free reset.' },
   { file: 'embrace-the-sun.mp3', title: 'Embrace the Sun, spoken', length: 'about 3 minutes, in Steven’s own voice', when: 'For the morning, outdoors.', note: 'Steven’s own voice. For the first hour of the day.' },
 ];
 
@@ -24,9 +24,8 @@ export default function Listen() {
 
   return (
     <>
-      <PackTop image="headphones-pillow" />
       <article>
-        <PackHeader
+        <PackHeader image="headphones-pillow" adds="The free reset has the spoken wind-down and the six-minute re-settle, and both are here too. The other recordings are only in the Full Pack."
           title="The recordings"
           when="Tonight"
           lede="Nothing to read. Choose one, put the phone face down, and let someone else do the talking."

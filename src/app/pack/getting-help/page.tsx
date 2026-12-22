@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Band, ClaimsBox, SectionHead } from '@/components/Page';
-import { PackTop, PackHeader, PackNext, PackFoot, Box, Points } from '@/components/Pack';
+import { PackHeader, PackNext, PackFoot, Box, Points } from '@/components/Pack';
 import { Tier } from '@/components/Tier';
 import { S, src } from '@/content/sources';
 
@@ -17,9 +17,8 @@ const SOURCES = [
 export default function GettingHelp() {
   return (
     <>
-      <PackTop image="ocean-sunrise" />
       <article>
-        <PackHeader
+        <PackHeader image="ocean-sunrise"
           title="When to get help, and where"
           when="If the nights stay hard"
           lede="Sleep habits have limits. Some nights need a proper assessment, and knowing which is part of looking after yourself."

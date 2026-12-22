@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import type React from 'react';
 import { Band, SectionHead } from '@/components/Page';
-import { PackTop, PackHeader, PackNext, PackFoot, Box } from '@/components/Pack';
+import { PackHeader, PackNext, PackFoot, Box } from '@/components/Pack';
 import { Tier } from '@/components/Tier';
 
-export const metadata: Metadata = { title: 'Is there something I can take?' };
+export const metadata: Metadata = { title: 'Supplements, one by one' };
 
 const OPTIONS: { name: string; what: string; how: string; evidence: string }[] = [
   { name: 'Magnesium L-threonate', what: 'Magnesium bound to threonic acid, promoted for crossing into the brain more readily than other forms.', how: 'Magnesium supports the calming GABA system and the regulation of the stress response.', evidence: 'The “crosses into the brain” story rests largely on animal work and manufacturer-linked studies; independent human sleep trials are limited. Interesting, not established.' },
@@ -21,10 +21,9 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
 export default function Supplements() {
   return (
     <>
-      <PackTop image="herb-jars" />
       <article>
-        <PackHeader
-          title="Is there something I can take?"
+        <PackHeader image="herb-jars" adds="Goes further than Day 4 of the free reset, which gives the short answer."
+          title="Supplements, one by one"
           when="When you are curious"
           lede="A calm, plain guide to what you will see discussed everywhere: what each thing is thought to do, and how strong the evidence really is."
         >

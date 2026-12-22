@@ -10,7 +10,7 @@ export const PIECES: Piece[] = [
 ];
 
 export const MORE: Piece[] = [
-  { slug: 'supplements', href: '/pack/supplements', title: 'Is there something I can take?', when: 'When you are curious', teaser: 'A calm, plain guide to what you will see discussed everywhere, and how strong the evidence really is.', image: 'herb-jars' },
+  { slug: 'supplements', href: '/pack/supplements', title: 'Supplements, one by one', when: 'When you are curious', teaser: 'A calm, plain guide to what you will see discussed everywhere, and how strong the evidence really is.', image: 'herb-jars' },
   { slug: 'getting-help', href: '/pack/getting-help', title: 'When to get help, and where', when: 'If the nights stay hard', teaser: 'The signs worth a proper assessment, what a sleep study is, and the free Australian programs.', image: 'ocean-sunrise' },
 ];
 
@@ -18,7 +18,7 @@ export const TOOLS = [
   { href: '/pack/planner', title: 'The fortnight planner', teaser: 'One or two changes, held for two weeks, so you can read what they did.' },
   { href: '/pack/tracker', title: 'Thirty days, two habits', teaser: 'Morning light and a dark last hour. Nothing else is counted.' },
   { href: '/log', title: 'The two-week sleep log', teaser: 'The same log as the free reset, with the column that matters most: how you woke.' },
-  { href: '/pack/3am', title: 'The 3am card', teaser: 'Why 3am on one red screen, for the night itself.' },
+  { href: '/pack/3am', title: 'The 3am card', teaser: 'One red screen that starts from how you woke, and what to do about it. The free night screen is the simpler one.' },
 ];
 
 /** The piece that follows this one in the suggested order. */
