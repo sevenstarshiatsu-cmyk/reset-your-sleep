@@ -8,6 +8,10 @@ export const CLINIC_URL = 'https://stevenboothacupuncture.com.au';
 // exact slugs when publishing 007 and 011, or update them here.
 export const ESSAY_007_URL = 'https://www.stevenboothacupuncture.com.au/journal/the-hour-of-the-liver';
 export const ESSAY_011_URL = 'https://www.stevenboothacupuncture.com.au/journal/the-chemistry-of-a-quieter-night';
+// 010, "A Spoonful Before Sleep", is due out after launch. Leave this empty until
+// it is live, then set it: the links on the wind-down and strategies pages appear.
+// The draft's planned address is /journal/honey-before-bed-sleep.
+export const ESSAY_010_URL = '';
 // The Full Pack: the sleep questionnaire (live on the intake app) and the
 // sleep review booking page (Acuity, once the appointment type exists).
 export const QUESTIONNAIRE_URL = 'https://intake.stevenboothacupuncture.com.au/sleep';
