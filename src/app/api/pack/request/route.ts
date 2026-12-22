@@ -31,7 +31,7 @@ async function sendLink(to: string, link: string, apiKey: string, from: string) 
     '',
     'Steven Booth',
     'Steven Booth is a Qualified Acupuncture Practitioner in the Byron Bay region of Australia.',
-    '299 Myocum Road, Ewingsdale NSW 2481 · 0427 111 460',
+    'Byron Bay, Australia',
   ].join('\n');
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',

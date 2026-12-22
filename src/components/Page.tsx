@@ -16,7 +16,7 @@ export function PageTop({ image }: { image: string }) {
       <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-5 py-2 sm:px-8">
         <p className="text-[0.8rem] tracking-wide text-muted">
           With{' '}
-          <a href={CLINIC_URL} className="text-gold">Steven Allan Booth, Qualified Acupuncture Practitioner</a>
+          <a href={CLINIC_URL} className="text-gold">Steven Allan Booth</a>
           , Byron Bay, Australia
         </p>
         <p className="text-[0.85rem] text-muted">
