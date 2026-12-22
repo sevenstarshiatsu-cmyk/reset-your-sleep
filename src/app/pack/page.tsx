@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Band, SectionHead } from '@/components/Page';
+import { NightSky } from '@/components/NightSky';
 import { PackHeader, PackFoot } from '@/components/Pack';
 import { PIECES, MORE, TOOLS } from '@/content/pack';
 import { hasImage } from '@/lib/files';
@@ -14,7 +15,7 @@ export default function PackHome() {
   const mode = packMode(process.env);
   return (
     <>
-      <article>
+      <article className="rys-frames">
         <PackHeader image="full-pack" home title="Start here" lede="Thank you for buying the Full Pack. There is no need to read it all at once, and no prize for finishing.">
           <p className="mt-6 max-w-prose">
             Below is the order I would take it in, one piece a week, which is also the order my emails follow. Each
@@ -126,9 +127,10 @@ export default function PackHome() {
               </form>
             ) : null}
           </div>
+          <div className="-mx-5 mt-8 sm:-mx-8"><PackFoot /></div>
         </section>
-        <PackFoot />
       </article>
+      <NightSky />
     </>
   );
 }

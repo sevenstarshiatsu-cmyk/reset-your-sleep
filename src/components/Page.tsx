@@ -175,7 +175,7 @@ export function FullPackBand() {
             full sleep meditation in Steven&rsquo;s voice, the longer read on why 3am wakes people, the practical
             strategies, straight answers to the questions he is asked most, and the organ clock.
           </p>
-          <Link href={FULL_PACK_URL} className="rys-not-owner mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full border border-gold px-6 text-ink no-underline">
+          <Link href={FULL_PACK_URL} className="rys-gold rys-not-owner mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full px-6 font-medium no-underline">
             See what is inside, $29 AUD
           </Link>
           <Link href="/pack" className="rys-owner mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full border border-gold px-6 text-ink no-underline">

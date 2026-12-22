@@ -67,8 +67,8 @@ export function SiteMenu() {
             <div className="rys-not-owner">
               <p className="text-[0.9rem] font-semibold text-gold">The Full Pack, $29 AUD</p>
               <p className="mt-1 font-serif text-[1.45rem] leading-tight text-ink">For the nights after the reset</p>
-              <p className="mt-1 flex flex-wrap gap-x-6">
-                <Link href="/full-pack" onClick={close} className="inline-flex min-h-[var(--rys-touch)] items-center text-gold">See what is inside</Link>
+              <p className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link href="/full-pack" onClick={close} className="rys-gold inline-flex min-h-[var(--rys-touch)] items-center rounded-full px-5 font-medium no-underline">See what is inside</Link>
                 <Link href="/pack/sign-in" onClick={close} className="inline-flex min-h-[var(--rys-touch)] items-center text-gold">Already have it? Sign in</Link>
               </p>
             </div>

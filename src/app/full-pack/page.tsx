@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Band } from '@/components/Page';
+import { NightSky } from '@/components/NightSky';
 import { CLINIC_URL, FULL_PACK_CHECKOUT_URL } from '@/content/links';
 import { hasImage } from '@/lib/files';
 
@@ -26,7 +27,7 @@ export default function FullPackPage() {
     <>
       <div className="rys-not-owner">
         {FULL_PACK_CHECKOUT_URL ? (
-          <a href={FULL_PACK_CHECKOUT_URL} className="inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-gold bg-surface px-8 text-[1.05rem] text-ink no-underline">
+          <a href={FULL_PACK_CHECKOUT_URL} className="rys-gold inline-flex min-h-[3.25rem] items-center justify-center rounded-full px-8 text-[1.05rem] font-medium no-underline">
             Get the Full Pack, $29 AUD
           </a>
         ) : (
@@ -43,7 +44,8 @@ export default function FullPackPage() {
   );
 
   return (
-    <article>
+    <>
+    <article className="rys-frames">
       <header className="rys-mast">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pb-10 pt-6 sm:px-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:pb-14 md:pt-10">
           <div className="min-w-0">
@@ -122,12 +124,15 @@ export default function FullPackPage() {
       </Band>
 
       <section aria-label="Get the Full Pack" className="rys-mast">
-        <div className="mx-auto max-w-5xl px-5 py-12 text-center sm:px-8">{buy}</div>
+        <div className="mx-auto max-w-5xl px-5 pb-4 pt-10 text-center sm:px-8">
+          {buy}
+          <p className="mt-6">
+            <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">Back to the free five-day reset</Link>
+          </p>
+        </div>
       </section>
-
-      <p className="py-8 text-center">
-        <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">Back to the free five-day reset</Link>
-      </p>
     </article>
+    <NightSky />
+    </>
   );
 }

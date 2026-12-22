@@ -68,7 +68,8 @@
  * day. In red mode it stays pure red on black.
  */
 .rys-mast,
-.rys-cell {
+.rys-cell,
+body:has(.rys-sky) > header {
   --rys-canvas: 28 23 18;
   --rys-surface: 42 34 26;
   --rys-ink: 245 238 224;
@@ -78,15 +79,16 @@
   background: rgb(var(--rys-canvas));
   color: rgb(var(--rys-ink));
 }
+body:has(.rys-sky) > header { background: none; }
 .rys-mast { border-bottom: 3px solid rgb(var(--rys-ornament)); }
-[data-mode='night'] :is(.rys-mast, .rys-cell) {
+[data-mode='night'] :is(.rys-mast, .rys-cell, body:has(.rys-sky) > header) {
   --rys-canvas: 8 6 4;
   --rys-surface: 23 18 13;
   --rys-ink: 221 174 106;
   --rys-muted: 190 148 89;
   --rys-line: 58 45 31;
 }
-[data-mode='red'] :is(.rys-mast, .rys-cell) {
+[data-mode='red'] :is(.rys-mast, .rys-cell, body:has(.rys-sky) > header) {
   --rys-canvas: 22 2 1;
   --rys-surface: 0 0 0;
   --rys-ink: 255 59 38;

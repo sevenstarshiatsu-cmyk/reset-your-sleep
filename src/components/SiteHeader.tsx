@@ -13,6 +13,8 @@ const BARE = ['/night', '/pack/3am'];
 // keeps an outline so the paid part always reads as its own thing.
 const link = 'rys-hover inline-flex min-h-[2.5rem] items-center whitespace-nowrap rounded-full border px-3.5 text-[0.95rem] no-underline aria-[current=page]:border-line aria-[current=page]:bg-surface';
 const plain = `${link} border-transparent text-ink`;
+// The offer is gold and glows; once someone owns the pack the link settles back to an outline.
+const offer = 'rys-gold inline-flex min-h-[2.5rem] items-center whitespace-nowrap rounded-full px-4 text-[0.95rem] font-medium no-underline ml-2';
 const pack = `${link} border-gold aria-[current=page]:!border-gold text-gold`;
 
 export function SiteHeader() {
@@ -29,7 +31,7 @@ export function SiteHeader() {
           <Link href="/" aria-current={here('/')} className={plain}>The five days</Link>
           <Link href="/log" aria-current={here('/log')} className={plain}>Sleep log</Link>
           <Link href="/night" className={plain}>Awake in the night</Link>
-          <Link href="/full-pack" aria-current={here('/full-pack')} className={`${pack} rys-not-owner`}>The Full Pack</Link>
+          <Link href="/full-pack" aria-current={here('/full-pack')} className={`${offer} rys-not-owner`}>The Full Pack</Link>
           <Link href="/pack" aria-current={here('/pack')} className={`${pack} rys-owner`}>Your Full Pack</Link>
         </nav>
       )}
