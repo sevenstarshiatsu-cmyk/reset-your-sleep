@@ -27,9 +27,7 @@ export function SiteFooter() {
           </a>
           <p>Steven Booth is a Qualified Acupuncture Practitioner in the Byron Bay region of Australia.</p>
           <p>
-            299 Myocum Road, Ewingsdale NSW 2481
-            <br />
-            <a href="tel:+61427111460" className="flex min-h-[var(--rys-touch)] items-center text-muted">0427 111 460</a>
+            Byron Bay, Australia
             <a href="mailto:sleep@stevenboothacupuncture.com.au" className="flex min-h-[var(--rys-touch)] items-center break-all text-muted">sleep@stevenboothacupuncture.com.au</a>
           </p>
           <p>

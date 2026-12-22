@@ -10,7 +10,8 @@ let rys: Rys;
 beforeAll(() => {
   const g: any = { localStorage: { getItem: () => null }, document: { documentElement: { setAttribute: () => {} } } };
   g.window = g;
-  new Function('window', 'localStorage', 'document', LIGHT_SCRIPT)(g, g.localStorage, g.document);
+  // The script reads the address for ?light= previews and the night screen.
+  new Function('window', 'localStorage', 'document', 'location', LIGHT_SCRIPT)(g, g.localStorage, g.document, { pathname: '/', search: '' });
   rys = g.__rys;
 });
 
