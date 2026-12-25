@@ -14,7 +14,7 @@ export const MOMENTS: Moment[] = [
     items: [
       {
         action: 'Overhead lights off. Low, warm lamps only, or switch to a gentle red light or beeswax candlelight.',
-        why: 'The cells in your eye that set the body clock appear to be concentrated in the lower part of the retina, the part that looks up. Ceiling light may have the most direct line to your clock.',
+        why: 'The lower part of the retina, the part that looks up, appears to respond most strongly to light at night. Ceiling light may have the most direct line to your clock.',
         tier: 'established',
       },
       {

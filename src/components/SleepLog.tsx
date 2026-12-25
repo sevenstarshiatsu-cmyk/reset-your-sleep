@@ -196,11 +196,11 @@ export function SleepLog() {
           <button type="button" onClick={copy} disabled={!filled} className="min-h-[var(--rys-touch)] rounded-full border border-ink px-5 text-ink disabled:opacity-40">{copied ? 'Copied' : 'Copy as text'}</button>
           <button type="button" onClick={() => window.print()} className="min-h-[var(--rys-touch)] rounded-full border border-ink px-5 text-ink">Print</button>
           <a
-            href={filled ? `mailto:sleep@stevenboothacupuncture.com.au?subject=${encodeURIComponent('My sleep log')}&body=${encodeURIComponent(asText())}` : undefined}
+            href={filled ? `mailto:?subject=${encodeURIComponent('My sleep log')}&body=${encodeURIComponent(asText())}` : undefined}
             aria-disabled={!filled}
             className={`inline-flex min-h-[var(--rys-touch)] items-center rounded-full border border-ink px-5 text-ink no-underline ${filled ? '' : 'pointer-events-none opacity-40'}`}
           >
-            Email it to Steven
+            Email it to myself
           </a>
         </div>
         <div className="mt-6 border-t border-line pt-4">

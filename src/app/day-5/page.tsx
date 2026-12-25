@@ -48,7 +48,7 @@ export default function Day5() {
             <h2 id="dark-h" className="text-[2rem]">What we owe the dark</h2>
             <p className="mt-4">
               For all of evolutionary time the body could count on one thing: that the world would go dark, reliably,
-              for a third of every rotation, and that in the dark certain quiet work would get done. We made darkness
+              once every rotation, and that in the dark certain quiet work would get done. We made darkness
               optional in the space of a century.
             </p>
             <p className="mt-4">

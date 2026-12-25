@@ -67,7 +67,7 @@ export default function Day0() {
             <div className="max-w-prose">
               <SectionHead id="why-h" tiers={<Tier kind="established" />}>Why red</SectionHead>
               <p className="mt-4">
-                There is a set of cells in your eye whose only job is to tell your brain whether it is daytime. They are
+                There is a set of cells in your eye whose main job is to tell your brain whether it is daytime. They are
                 most sensitive to blue light at around 480 nanometres: the blue of a midday sky, and of the screen you
                 may be reading this on. Late in the evening that light tells the master clock it is still day, and
                 holds back melatonin, the hormone that should be rising to carry you into sleep.
@@ -195,8 +195,8 @@ export default function Day0() {
             <div className="max-w-prose">
               <SectionHead id="room-h" tiers={<Tier kind="established" />}>The room, not just the phone</SectionHead>
               <p className="mt-4">
-                The phone is the obvious offender, but the overhead light is the bigger one. The clock-setting cells in
-                your eye appear to be concentrated in the part of the retina that looks upward, so ceiling lights may
+                The phone is the obvious offender, but the overhead light is the bigger one. The lower part of the
+                retina, the part that looks up, appears to respond most strongly to light at night, so ceiling lights may
                 have the most direct line to your body clock.
               </p>
               <p className="mt-4">

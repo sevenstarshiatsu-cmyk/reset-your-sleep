@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 const SKIES = [
-  { id: 'clear', label: 'Clear and sunny', minutes: 5, note: 'About 5 minutes' },
-  { id: 'overcast', label: 'Overcast', minutes: 15, note: '10 to 20 minutes' },
-  { id: 'grey', label: 'Heavy grey or rain', minutes: 25, note: '20 to 30 minutes' },
+  { id: 'clear', label: 'Clear and sunny', minutes: 5, note: '5 to 10 minutes' },
+  { id: 'overcast', label: 'Overcast', minutes: 15, note: '15 to 20 minutes' },
+  { id: 'grey', label: 'Heavy grey or rain', minutes: 25, note: '20 to 30 minutes, my own rule of thumb' },
 ] as const;
 
 const lastNight = () => { const d = new Date(); if (d.getHours() < 18) d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
