@@ -19,6 +19,11 @@ const SOURCES: Source[] = [
     href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2885915',
   },
   {
+    for: 'The morning cortisol lift',
+    cite: 'Leproult R, Colecchia EF, L’Hermite-Balériaux M, Van Cauter E. Transition from dim to bright light in the morning induces an immediate elevation of cortisol levels. Journal of Clinical Endocrinology and Metabolism 2001;86(1):151–157. A small study of eight healthy men kept awake overnight: three hours of bright light from 5 am raised cortisol by more than half, and the same light in the afternoon did not.',
+    href: 'https://pubmed.ncbi.nlm.nih.gov/11231993/',
+  },
+  {
     for: 'How long outside, by the sky',
     cite: 'Huberman Lab newsletter. Using light for health. A practical guide; these durations are rules of thumb rather than trial results.',
     href: 'https://www.hubermanlab.com/newsletter/using-light-for-health',

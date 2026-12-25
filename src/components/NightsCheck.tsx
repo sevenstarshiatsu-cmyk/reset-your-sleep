@@ -21,6 +21,14 @@ const KEYS = { before: 'rys:check:before', after: 'rys:check:after' } as const;
 
 const load = (k: string): Answers | null => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } };
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2026-12-25" (the device's own date when saved) shown as "25 Dec". */
+function shortDate(iso: string) {
+  const [, m, d] = iso.split('-').map(Number);
+  return m && d ? `${d} ${MONTHS[m - 1]}` : iso;
+}
+
 export function NightsCheck({ which }: { which: 'before' | 'after' }) {
   const [mine, setMine] = useState<Answers>({});
   const [other, setOther] = useState<Answers | null>(null);
@@ -33,7 +41,8 @@ export function NightsCheck({ which }: { which: 'before' | 'after' }) {
   }, [which]);
 
   function save() {
-    const v = { ...mine, date: new Date().toISOString().slice(0, 10) };
+    const now = new Date();
+    const v = { ...mine, date: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}` };
     try { localStorage.setItem(KEYS[which], JSON.stringify(v)); } catch {}
     setMine(v);
     setDone(true);
@@ -51,8 +60,8 @@ export function NightsCheck({ which }: { which: 'before' | 'after' }) {
           <thead>
             <tr className="border-b border-line text-[0.9rem] text-muted">
               <th className="py-2 pr-4 font-normal">Question</th>
-              <th className="py-2 pr-4 font-normal">Before{before.date ? `, ${before.date}` : ''}</th>
-              <th className="py-2 font-normal">Now{after.date ? `, ${after.date}` : ''}</th>
+              <th className="py-2 pr-4 font-normal">Before{before.date ? `, ${shortDate(before.date)}` : ''}</th>
+              <th className="py-2 font-normal">Now{after.date ? `, ${shortDate(after.date)}` : ''}</th>
             </tr>
           </thead>
           <tbody>
@@ -74,8 +83,8 @@ export function NightsCheck({ which }: { which: 'before' | 'after' }) {
   if (done) {
     return (
       <div className="rounded-2xl border border-line bg-surface px-5 py-5">
-        <p>Saved on this device{mine.date ? ` on ${mine.date}` : ''}.{' '}
-          {which === 'before' ? 'On Day 5, answer the same six again and see them side by side.' : <>Answer the first six on <a href="/log#before" className="text-gold">the log page</a> to see a before and after.</>}
+        <p>Saved on this device{mine.date ? ` on ${shortDate(mine.date)}` : ''}.{' '}
+          {which === 'before' ? <>After two weeks, answer the same six again on <a href="/day-5#your-log" className="text-gold">the Day 5 page</a> and see them side by side.</> : <>Answer the first six on <a href="/log#before" className="text-gold">the log page</a> to see a before and after.</>}
         </p>
         <button type="button" onClick={() => setDone(false)} className="mt-2 min-h-[var(--rys-touch)] text-gold">Change my answers</button>
       </div>

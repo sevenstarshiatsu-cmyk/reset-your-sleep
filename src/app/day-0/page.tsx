@@ -96,7 +96,7 @@ export default function Day0() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-14">
             <div className="lg:sticky lg:top-8 lg:self-start">
               <SectionHead id="iphone-h">On iPhone: the deep-red triple-click</SectionHead>
-              <p className="mt-3 max-w-prose text-muted">Five steps, once. Then a triple-click of the side button turns the screen red, and another turns it back.</p>
+              <p className="mt-3 max-w-prose text-muted">Five steps, once. Then a triple-click of the side button turns the screen red, and another turns it back. On an iPhone with a Home button, triple-click the Home button instead.</p>
               <div className="mt-6 max-w-md">
                 <MediaSlot kind="video" title="Watch Steven set it up" length="about 90 seconds" when="Recorded on his own iPhone." />
               </div>

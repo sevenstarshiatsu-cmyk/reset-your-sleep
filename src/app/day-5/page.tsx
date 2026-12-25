@@ -1,10 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageTop, DayHeader, Band, FullPackBand, NextBand } from '@/components/Page';
+import { PageTop, DayHeader, Band, FullPackBand, NextBand, ClaimsBox, type Source } from '@/components/Page';
+import { Tier } from '@/components/Tier';
 import { NightsCheck } from '@/components/NightsCheck';
 import { DAYS } from '@/content/days';
 
 export const metadata: Metadata = { title: 'Keeping the dark' };
+
+const SOURCES: Source[] = [
+  {
+    for: 'A steady rhythm matters more than the perfect number of hours',
+    cite: 'Windred DP, Burns AC, Lane JM, et al. Sleep regularity is a stronger predictor of mortality risk than sleep duration: a prospective cohort study. Sleep 2024;47(1):zsad253. About 60,000 mostly older UK adults wearing wrist trackers: a steady sleep pattern predicted a longer life better than hours slept did. It shows a link, not proof of cause.',
+    href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10782501/',
+  },
+];
 
 // The whole reset, one line a day.
 const ONE_SCREEN: Record<number, string> = {
@@ -31,6 +40,7 @@ export default function Day5() {
             </p>
           </div>
           <p className="mt-5 max-w-prose text-muted">A steady rhythm matters more than the perfect number of hours.</p>
+          <p className="mt-2"><Tier kind="established" /></p>
         </DayHeader>
 
         <Band tone="deep" label="dark">
@@ -51,12 +61,12 @@ export default function Day5() {
         <Band tone="plain" id="one-screen" label="screen">
           <h2 id="screen-h" className="text-[2rem]">The reset on one screen</h2>
           <p className="mt-2 max-w-prose text-muted">Screenshot this, or come back to it. Each line opens its day.</p>
-          <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {DAYS.map((d) => (
               <li key={d.n} className="bg-canvas">
-                <Link href={d.href} className="block h-full px-5 py-5 no-underline">
-                  <span className="block text-[0.9rem] text-muted">{d.label}, {d.short}</span>
-                  <span className="mt-1 block font-serif text-[1.35rem] leading-snug text-ink">{ONE_SCREEN[d.n]}</span>
+                <Link href={d.href} className="block h-full px-4 py-2.5 no-underline sm:px-5 sm:py-5">
+                  <span className="block text-[0.85rem] text-muted sm:text-[0.9rem]">{d.label}, {d.short}</span>
+                  <span className="block font-serif text-[1.15rem] leading-snug text-ink sm:mt-1 sm:text-[1.35rem]">{ONE_SCREEN[d.n]}</span>
                 </Link>
               </li>
             ))}
@@ -77,8 +87,8 @@ export default function Day5() {
               <Link href="/log" className="mt-4 inline-flex min-h-[var(--rys-touch)] items-center text-gold">Open the log</Link>
             </div>
             <div>
-              <h3 className="text-[1.5rem]">The same six questions, now</h3>
-              <p className="mt-1 text-[0.95rem] text-muted">Answer again and see them beside your first answers. No score.</p>
+              <h3 className="text-[1.5rem]">The same six questions, after two weeks</h3>
+              <p className="mt-1 text-[0.95rem] text-muted">Once you have kept the log for two weeks, answer again and see them beside your first answers. No score.</p>
               <div className="mt-6"><NightsCheck which="after" /></div>
             </div>
           </div>
@@ -101,6 +111,8 @@ export default function Day5() {
             </p>
           </div>
         </Band>
+
+        <ClaimsBox sources={SOURCES} kinds={['established']} safety={false} />
 
         <NextBand next={{ href: '/', label: 'Back to all five days' }} />
       </article>
