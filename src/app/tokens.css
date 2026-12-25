@@ -62,6 +62,41 @@
   color-scheme: dark;
 }
 
+/*
+ * The Full Pack's dark band. It re-points the same names, so anything placed
+ * in it reads correctly. Pairings pass AA: ink 15:1, muted 11:1, gold 7.7:1 by
+ * day. In red mode it stays pure red on black.
+ */
+.rys-mast,
+.rys-cell,
+body:has(.rys-sky) > header {
+  --rys-canvas: 28 23 18;
+  --rys-surface: 42 34 26;
+  --rys-ink: 245 238 224;
+  --rys-muted: 217 201 173;
+  --rys-gold: 214 162 79;
+  --rys-line: 84 69 50;
+  background: rgb(var(--rys-canvas));
+  color: rgb(var(--rys-ink));
+}
+body:has(.rys-sky) > header { background: none; }
+.rys-mast { border-bottom: 3px solid rgb(var(--rys-ornament)); }
+[data-mode='night'] :is(.rys-mast, .rys-cell, body:has(.rys-sky) > header) {
+  --rys-canvas: 8 6 4;
+  --rys-surface: 23 18 13;
+  --rys-ink: 221 174 106;
+  --rys-muted: 190 148 89;
+  --rys-line: 58 45 31;
+}
+[data-mode='red'] :is(.rys-mast, .rys-cell, body:has(.rys-sky) > header) {
+  --rys-canvas: 22 2 1;
+  --rys-surface: 0 0 0;
+  --rys-ink: 255 59 38;
+  --rys-muted: 232 48 29;
+  --rys-gold: 255 59 38;
+  --rys-line: 70 10 5;
+}
+
 :root {
   --rys-font-serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --rys-font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;

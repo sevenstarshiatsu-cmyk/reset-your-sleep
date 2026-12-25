@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { SESSION_COOKIE, SESSION_DAYS, packMode, sameSecret, sessionCookie, signToken, verifyToken } from '@/lib/packAuth';
+import { ownerCookie } from '@/lib/owner';
 
 // The paid area. Everything under /pack passes through here, including its
 // downloads, so nothing in it is served without a session.
@@ -25,6 +26,7 @@ export async function middleware(req: NextRequest) {
       clean.searchParams.delete('key');
       const res = NextResponse.redirect(clean);
       res.cookies.set(sessionCookie(await signToken('session', SESSION_DAYS * 86400, secret)));
+      res.cookies.set(ownerCookie(true));
       return res;
     }
   }

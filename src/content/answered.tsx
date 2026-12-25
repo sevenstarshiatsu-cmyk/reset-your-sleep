@@ -50,7 +50,7 @@ export const ANSWERS: QA[] = [
       <p><strong className="font-semibold">Light first.</strong> The body already makes its own darkness signal every evening. A ceiling light at ten at night or a phone in the hand at eleven holds it back. Before buying anything, stop cancelling the signal you already have. That costs nothing.</p>
       <p><strong className="font-semibold">One thing, for one reason.</strong> If you do try something, try one thing at a time, for a reason you can name, and watch what changes. Six things at once is a good way to spend money and learn nothing.</p>
       <p><strong className="font-semibold">Your picture is individual.</strong> What suits one sleeper can be wrong for another, and some products interact with medications. If you take any medication or have a health condition, bring this up with your primary care provider before you add anything.</p>
-      <p>The longer answer, with the evidence for what you will see discussed, is in <L href="/pack/supplements">Is there something I can take?</L></p>
+      <p>The longer answer, with the evidence for what you will see discussed, is in <L href="/pack/supplements">Supplements, one by one</L>.</p>
     </>),
   },
   {

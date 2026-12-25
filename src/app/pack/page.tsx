@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Band, SectionHead } from '@/components/Page';
-import { PackTop, PackHeader, PackFoot } from '@/components/Pack';
+import { NightSky } from '@/components/NightSky';
+import { PackHeader, PackFoot } from '@/components/Pack';
 import { PIECES, MORE, TOOLS } from '@/content/pack';
 import { hasImage } from '@/lib/files';
 import { packMode } from '@/lib/packAuth';
@@ -11,12 +12,11 @@ export const metadata: Metadata = { title: 'The Full Pack', robots: { index: fal
 export const dynamic = 'force-dynamic';
 
 export default function PackHome() {
-  const gated = packMode(process.env) === 'gated';
+  const mode = packMode(process.env);
   return (
     <>
-      <PackTop image="full-pack" />
-      <article>
-        <PackHeader home title="Start here" lede="Thank you for buying the Full Pack. There is no need to read it all at once, and no prize for finishing.">
+      <article className="rys-frames">
+        <PackHeader image="full-pack" home title="Start here" lede="Thank you for buying the Full Pack. There is no need to read it all at once, and no prize for finishing.">
           <p className="mt-6 max-w-prose">
             Below is the order I would take it in, one piece a week, which is also the order my emails follow. Each
             piece opens with its own short version, so two minutes is enough to get the point of any of them.
@@ -118,18 +118,19 @@ export default function PackHome() {
         <section className="mx-auto max-w-5xl px-5 py-12 sm:px-8" aria-labelledby="account-h">
           <h2 id="account-h" className="sr-only">Help and signing out</h2>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-muted">
+            <p className="text-muted [overflow-wrap:anywhere]">
               Something not working? Write to <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold">{CONTACT_EMAIL}</a>.
             </p>
-            {gated ? (
+            {mode !== 'closed' ? (
               <form action="/api/pack/sign-out" method="post">
-                <button type="submit" className="min-h-[var(--rys-touch)] rounded-full border border-line px-5 text-muted">Sign out on this device</button>
+                <button type="submit" className="min-h-[var(--rys-touch)] rounded-full border border-line px-5 text-muted">{mode === 'open' ? 'Preview: see the site as a free reader' : 'Sign out on this device'}</button>
               </form>
             ) : null}
           </div>
+          <div className="-mx-5 mt-8 sm:-mx-8"><PackFoot /></div>
         </section>
-        <PackFoot />
       </article>
+      <NightSky />
     </>
   );
 }

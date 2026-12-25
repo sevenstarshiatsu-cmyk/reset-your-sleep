@@ -2,9 +2,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type React from 'react';
 import { Opener } from './Opener';
+import { DayStrip } from './DayStrip';
 import { ShareButton } from './ShareButton';
 import { TierLegend, type TierKind } from './Tier';
-import { DAYS, dayByN } from '@/content/days';
+import { DAYS } from '@/content/days';
 import { SIGNUP_URL, FULL_PACK_URL, CLINIC_URL } from '@/content/links';
 import { hasImage } from '@/lib/files';
 
@@ -19,7 +20,8 @@ export function PageTop({ image }: { image: string }) {
           <a href={CLINIC_URL} className="text-gold">Steven Allan Booth</a>
           , Byron Bay, Australia
         </p>
-        <p className="text-[0.85rem] text-muted">
+        <p className="rys-owner text-[0.85rem]"><Link href="/pack" className="text-gold">Back to your Full Pack</Link></p>
+        <p className="rys-newcomer text-[0.85rem] text-muted">
           Sent this by a friend? <a href={SIGNUP_URL} className="text-gold">The full reset is free: five days, six emails.</a>
         </p>
       </div>
@@ -27,15 +29,12 @@ export function PageTop({ image }: { image: string }) {
   );
 }
 
-/** Title block for a day page: back link, day label, title, italic lede. */
-export function DayHeader({ day, title, lede, children }: { day?: number; title: string; lede: React.ReactNode; children?: React.ReactNode }) {
+/** Title block for a day page: the day strip, title, italic lede. */
+export function DayHeader({ day, label, title, lede, children }: { day?: number; label?: string; title: string; lede: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
-      <nav aria-label="The reset" className="flex flex-wrap items-center justify-between gap-x-4 text-[0.95rem]">
-        <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">All five days</Link>
-        {day !== undefined ? <span className="text-muted">{dayByN(day).label}</span> : null}
-      </nav>
-      <h1 className="mt-1 max-w-[15ch] text-[2.9rem] sm:text-[4.25rem]">{title}</h1>
+      <DayStrip day={day} label={label} />
+      <h1 className="mt-6 max-w-[15ch] text-[2.9rem] sm:text-[4.25rem]">{title}</h1>
       <p className="mt-5 max-w-prose font-serif text-[1.45rem] italic leading-snug text-muted sm:text-[1.6rem]">{lede}</p>
       {children}
     </header>
@@ -160,30 +159,31 @@ export function ClaimsBox({ sources, kinds, safety = true }: { sources: Source[]
   );
 }
 
-/** The Full Pack, offered once a reader has had real value. */
+/** The Full Pack, offered once a reader has had real value. Owners see the way back in instead. */
 export function FullPackBand() {
   return (
-    <Band tone="soft" id="full-pack" label="pack">
-      <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
+    <section id="full-pack" aria-labelledby="pack-h" className="rys-mast scroll-mt-4">
+      <div className="mx-auto grid max-w-5xl items-center gap-8 px-5 py-14 sm:px-8 sm:py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-12">
         {hasImage('full-pack') ? (
           <Image src="/img/full-pack.jpg" alt="" width={1800} height={1350} sizes="(min-width: 768px) 460px, 100vw" className="rys-image block aspect-[4/3] h-auto w-full rounded-2xl object-cover" />
         ) : null}
         <div>
-          <h2 id="pack-h" className="text-[1.9rem]">For the nights after the reset</h2>
+          <p className="text-[0.95rem] text-gold">The Full Pack</p>
+          <h2 id="pack-h" className="mt-1 text-[2rem]">For the nights after the reset</h2>
           <p className="mt-3 max-w-prose">
-            The Full Pack is the rest of what Steven gives people in clinic: the full sleep meditation in his voice,
-            the longer read on why 3am wakes people, the practical strategies, straight answers to the questions he
-            is asked most, and the organ clock.
+            The reset settles your light and your evenings. The Full Pack is for understanding your own nights: the
+            full sleep meditation in Steven&rsquo;s voice, the longer read on why 3am wakes people, the practical
+            strategies, straight answers to the questions he is asked most, and the organ clock.
           </p>
-          <Link
-            href={FULL_PACK_URL}
-            className="mt-6 inline-flex min-h-[var(--rys-touch)] items-center justify-center rounded-full border border-ink px-6 text-ink no-underline"
-          >
-            See the Full Pack, $29 AUD
+          <Link href={FULL_PACK_URL} className="rys-gold rys-not-owner mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full px-6 font-medium no-underline">
+            See what is inside, $29 AUD
+          </Link>
+          <Link href="/pack" className="rys-owner mt-6 inline-flex min-h-[3rem] items-center justify-center rounded-full border border-gold px-6 text-ink no-underline">
+            Open your Full Pack
           </Link>
         </div>
       </div>
-    </Band>
+    </section>
   );
 }
 
@@ -215,6 +215,7 @@ export function NextBand({ day, next, home }: { day?: number; next?: { href: str
             </Link>
           ) : null}
         </div>
+        <div className="mt-8 w-full max-w-md"><DayStrip day={day} label="Any day, one tap" /></div>
         <p className="mt-8 text-muted">Know someone who needs to reset their sleep?</p>
         <ShareButton />
       </div>

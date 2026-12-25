@@ -38,7 +38,7 @@ export default function Home() {
                   <span className="aspect-square w-full rounded-xl bg-surface" />
                 )}
                 <span className="min-w-0">
-                  <span className="block text-[0.95rem] text-muted">{d.label}</span>
+                  <span className="block text-[0.95rem] text-muted">{d.n === 0 ? `${d.label}, before you start` : d.label}</span>
                   <span className="block font-serif text-[1.6rem] leading-tight text-ink group-hover:text-gold">{d.title}</span>
                   <span className="mt-1 block text-[0.95rem] text-muted">{d.teaser}</span>
                 </span>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Band, ClaimsBox, SectionHead } from '@/components/Page';
-import { PackTop, PackHeader, PackNext, PackFoot, Box } from '@/components/Pack';
+import { PackHeader, PackNext, PackFoot, Box } from '@/components/Pack';
 import { Tier } from '@/components/Tier';
 import { OrganClock } from '@/components/OrganClock';
 import { nextPiece } from '@/content/pack';
@@ -17,9 +17,8 @@ const SOURCES = [
 export default function OrganClockPage() {
   return (
     <>
-      <PackTop image="moon-bowl" />
       <article>
-        <PackHeader
+        <PackHeader image="moon-bowl" adds="Day 1 of the free reset has the live clock. Here you read it beside your sleep log, with a poster and a wallpaper to keep."
           title="The organ clock"
           when="Week three"
           lede="Two maps of the same night. One was drawn in laboratories, the other over two thousand years of watching people sleep."

@@ -68,7 +68,7 @@
 
 /* Paper: anyone who wants it can save a clean PDF from the browser. */
 @media print {
-  :root, [data-mode] {
+  :root, [data-mode], [data-mode] :is(.rys-mast, .rys-cell) {
     --rys-canvas: 255 255 255;
     --rys-surface: 255 255 255;
     --rys-ink: 0 0 0;
@@ -109,3 +109,159 @@ html[data-nightview] #main article > :not(#wake) { display: none; }
   section { break-inside: avoid-page; }
   a { color: inherit !important; }
 }
+
+/* Lines that differ by reader (see lib/owner.ts). The offer is for people
+   without the pack; the friend line is for people Steven has not emailed. */
+html:not([data-owner]) .rys-owner { display: none !important; }
+html[data-owner] .rys-not-owner,
+html[data-owner] .rys-newcomer,
+html[data-subscriber] .rys-newcomer { display: none !important; }
+
+/* The menu fills a phone and is a side sheet on a tablet; Contents rises from the foot. */
+.rys-menu,
+.rys-sheet {
+  color: rgb(var(--rys-ink));
+  background: rgb(var(--rys-canvas));
+  border: 0;
+  padding: 0;
+  margin: 0;
+  overscroll-behavior: contain;
+}
+.rys-menu { width: 100%; max-width: none; height: 100dvh; max-height: none; overflow-y: auto; }
+.rys-sheet { position: fixed; inset: auto 0 0; width: 100%; max-width: 28rem; max-height: 85dvh; border-radius: 1rem 1rem 0 0; margin-inline: auto; }
+.rys-menu > div { min-height: 100%; }
+.rys-menu::backdrop,
+.rys-sheet::backdrop { background: rgb(0 0 0 / 0.5); }
+@media (min-width: 640px) { .rys-menu { width: 28rem; margin-left: auto; } }
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Buttons and menu rows fill softly under a pointer. Touch screens skip it. */
+.rys-hover { transition: background-color 180ms ease, border-color 180ms ease; }
+@media (hover: hover) {
+  .rys-hover:hover { background-color: rgb(var(--rys-ornament) / 0.2); }
+  .rys-light:hover { color: rgb(var(--rys-ink)); background-color: rgb(var(--rys-ornament) / 0.2); }
+}
+.rys-hover:active { background-color: rgb(var(--rys-ornament) / 0.32); }
+.rys-light:has(:checked) { background-color: rgb(var(--rys-ornament)); color: rgb(28 23 18); }
+[data-mode='red'] .rys-light:has(:checked) { color: rgb(0 0 0); }
+.rys-light:has(:focus-visible) { outline: 2px solid rgb(var(--rys-gold)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .rys-hover { transition: none; } }
+
+/*
+ * The Full Pack's night sky. A page that holds .rys-sky lets it show through:
+ * the header and the opening sit straight on the sky, and everything inside
+ * .rys-frames becomes a central frame that scrolls over it.
+ */
+.rys-sky {
+  --sky-top: 13 10 8;
+  --sky-low: 58 40 22;
+  --sky-pale: 245 230 200;
+  --sky-gold: 228 176 92;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 55% at 50% 108%, rgb(var(--sky-low) / 0.95), rgb(var(--sky-low) / 0) 100%),
+    rgb(var(--sky-top));
+}
+/* By day the sky is at first light: warm umber overhead, gold along the horizon. */
+[data-mode='day'] .rys-sky {
+  --sky-pale: 255 246 224;
+  --sky-gold: 250 208 128;
+  background:
+    radial-gradient(90% 50% at 50% 104%, rgb(134 86 36), rgb(134 86 36 / 0) 100%),
+    linear-gradient(rgb(40 28 18), rgb(66 44 25) 45%, rgb(104 68 32));
+}
+[data-mode='night'] .rys-sky { --sky-top: 6 4 3; --sky-low: 36 24 13; --sky-pale: 221 174 106; --sky-gold: 190 138 68; }
+[data-mode='red'] .rys-sky { --sky-top: 0 0 0; --sky-low: 24 2 1; --sky-pale: 232 48 29; --sky-gold: 175 34 20; }
+.rys-sky-turn { position: absolute; left: 50%; top: 40%; width: 0; height: 0; }
+.rys-sky canvas {
+  position: absolute;
+  max-width: none;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity 1600ms ease;
+}
+.rys-sky canvas[data-ready] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  /* One full turn takes fifteen minutes: slow enough to notice only if you stop. */
+  .rys-sky:not([data-still]) canvas { animation: rys-turn 900s linear infinite; will-change: transform; }
+  /* Reading down the page also moves the night along, where the browser can do it by itself. */
+  @supports (animation-timeline: scroll()) {
+    .rys-sky:not([data-still]) .rys-sky-turn { animation: rys-pass linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes rys-turn { to { transform: rotate(360deg); } }
+@keyframes rys-pass { to { transform: rotate(35deg); } }
+
+html:has(.rys-sky), body:has(.rys-sky) { background: transparent; }
+html:has(.rys-sky) { background: rgb(13 10 8); }
+body:has(.rys-sky) > footer { margin-top: 0; background: rgb(var(--rys-canvas)); }
+.rys-frames > .rys-mast { background: none; border: 0; }
+/* A soft shade behind the words, so no star crosses them at full strength. */
+.rys-frames > header.rys-mast { background: radial-gradient(44rem 50% at 50% 50%, rgb(0 0 0 / 0.72) 45%, rgb(0 0 0 / 0) 100%); }
+.rys-frames > :not(.rys-mast) {
+  max-width: 68rem;
+  margin: 0 auto 2.5rem;
+  background-color: rgb(var(--rys-canvas));
+  border-top: 2px solid rgb(var(--rys-ornament));
+}
+.rys-frames > .bg-surface { background-color: rgb(var(--rys-surface)); border-bottom-width: 0; }
+[data-mode='day'] .rys-frames > :not(.rys-mast) { --rys-canvas: 253 249 241; --rys-surface: 255 253 248; }
+[data-mode='day'] .rys-frames > .rys-mast { --rys-gold: 248 214 142; --rys-muted: 236 222 197; --rys-line: 158 122 78; }
+[data-mode='day'] .rys-frames > header.rys-mast { background: radial-gradient(44rem 50% at 50% 50%, rgb(34 23 14 / 0.6) 45%, rgb(34 23 14 / 0) 100%); }
+[data-mode='day'] .rys-sky-button { color: rgb(245 238 224); }
+@media (min-width: 1120px) {
+  .rys-frames > :not(.rys-mast) {
+    border-radius: 1.5rem;
+    border: 1px solid rgb(var(--rys-ornament) / 0.55);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+  }
+  /* Frames that carry their own side padding line up with the ones that hold a centred column. */
+  .rys-frames > .max-w-5xl { padding-inline: 4rem; }
+}
+.rys-sky-button {
+  display: flex;
+  align-items: center;
+  min-height: var(--rys-touch);
+  margin: 0 auto 1.5rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: rgb(217 201 173);
+}
+[data-mode='night'] .rys-sky-button { color: rgb(190 148 89); }
+[data-mode='red'] .rys-sky-button { color: rgb(232 48 29); }
+@media (prefers-reduced-motion: reduce) { .rys-sky-button { display: none; } }
+@media print { .rys-sky, .rys-sky-button { display: none; } }
+
+/* The gold button: the one thing on a free page that asks for a click. */
+.rys-gold {
+  --glow: 214 162 79;
+  position: relative;
+  isolation: isolate;
+  color: rgb(28 23 18);
+  background: linear-gradient(135deg, #f0d49a 0%, #d6a650 45%, #c08f42 100%);
+  box-shadow: inset 0 1px 0 rgb(255 240 205 / 0.6), 0 0 0 1px rgb(var(--glow) / 0.5), 0 2px 14px rgb(var(--glow) / 0.55);
+  transition: filter 200ms ease, box-shadow 200ms ease;
+}
+.rys-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 26px 5px rgb(var(--glow) / 0.6);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.rys-gold:hover { filter: brightness(1.07); box-shadow: inset 0 1px 0 rgb(255 240 205 / 0.7), 0 0 0 1px rgb(var(--glow) / 0.8), 0 3px 24px rgb(var(--glow) / 0.85); }
+[data-mode='night'] .rys-gold { background: linear-gradient(135deg, #d9a95c 0%, #b98338 60%, #a0702f 100%); box-shadow: 0 0 0 1px rgb(var(--glow) / 0.4), 0 2px 14px rgb(var(--glow) / 0.35); }
+/* Late at night an outline and a low ember, not a bright block of light. */
+[data-mode='red'] .rys-gold { --glow: 150 26 15; color: rgb(255 59 38); background: rgb(40 4 2); box-shadow: 0 0 0 1px rgb(200 40 24), 0 0 12px rgb(var(--glow) / 0.5); }
+@media (prefers-reduced-motion: no-preference) {
+  .rys-gold::after { animation: rys-breathe 6s ease-in-out infinite; }
+}
+@keyframes rys-breathe { 50% { opacity: 1; } }

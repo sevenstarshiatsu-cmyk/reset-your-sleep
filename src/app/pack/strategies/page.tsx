@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import type React from 'react';
 import Link from 'next/link';
+import { Contents } from '@/components/Contents';
 import { Band, ClaimsBox, SectionHead } from '@/components/Page';
-import { PackTop, PackHeader, PackNext, PackFoot, Box, Points, Ground } from '@/components/Pack';
+import { PackHeader, PackNext, PackFoot, Box, Points, Ground } from '@/components/Pack';
 import { Tier } from '@/components/Tier';
 import { PickTwo } from '@/components/PickTwo';
 import { nextPiece } from '@/content/pack';
 import { src } from '@/content/sources';
+import { ESSAY_010_URL } from '@/content/links';
 
 export const metadata: Metadata = { title: 'Sleep Hygiene and Behavioural Strategies' };
 
@@ -16,6 +18,8 @@ const SOURCES = [
   src('above', 'Light from above'),
   src('ereaders', 'Evening screens and later sleep'),
   src('glucose', 'The body’s rescue response to low blood sugar'),
+  src('glycogen', 'The liver’s fuel store falls overnight'),
+  src('honeyTrial', 'Honey before bed: a trial registered, no result yet'),
   src('temperature', 'Room temperature and sleep'),
   src('bath', 'A warm bath or shower one to two hours before bed'),
   src('writing', 'Writing a to-do list before bed'),
@@ -24,7 +28,7 @@ const SOURCES = [
   src('alcohol', 'Alcohol and the second half of the night'),
 ];
 
-const CHAPTERS = [
+const CHAPTERS: [string, string][] = [
   ['#menu', 'Pick two'],
   ['#light', 'Evening light'],
   ['#sugar', 'Blood sugar'],
@@ -49,9 +53,8 @@ function Part({ label, children }: { label: string; children: React.ReactNode })
 export default function Strategies() {
   return (
     <>
-      <PackTop image="linen-window" />
       <article>
-        <PackHeader
+        <PackHeader image="linen-window" adds="Goes further than Days 2 and 3 of the free reset, with the reasons behind each step, and adds blood sugar, temperature and racing thoughts."
           title="Sleep Hygiene and Behavioural Strategies"
           when="Next week"
           lede="The practical layer. Why 3am explains the causes; this one is the doing."
@@ -64,11 +67,7 @@ export default function Strategies() {
               </p>
             </Box>
           </div>
-          <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
-            {CHAPTERS.map(([href, label]) => (
-              <a key={href} href={href} className="inline-flex min-h-[var(--rys-touch)] items-center rounded-full border border-line px-4 text-[0.95rem] text-ink no-underline">{label}</a>
-            ))}
-          </nav>
+          <Contents chapters={CHAPTERS} />
         </PackHeader>
 
         <Band tone="soft" id="menu" label="menu">
@@ -188,6 +187,29 @@ export default function Strategies() {
                 ]} />
               </Box>
             </div>
+          </div>
+          <div id="honey" className="mt-10 scroll-mt-4">
+            <Box title="What about a spoonful of honey?" tone="line">
+              <p>
+                This section has just steered you away from sweet snacks, so the old remedy deserves a straight answer.
+                The case for it is the liver, which draws down its store of fuel overnight. Honey is mostly glucose and
+                fructose, and the liver can use both to restock.
+              </p>
+              <p>
+                The case against is arithmetic. A teaspoon is about six grams of sugar, a small fraction of what the
+                liver holds, and it is used within hours. A top-up, not a refill. Whether it changes anyone&rsquo;s
+                sleep has not been properly tested.
+              </p>
+              <p>
+                So the supper comes first. If you would like to try honey, make it a separate experiment: a week of
+                ordinary nights in <Link href="/log" className="text-gold">your log</Link>, then a week with one
+                teaspoon before you brush your teeth, and nothing else changed. If nothing shifts, stop there; more
+                sugar is not a better test. The cautions above apply here too, diabetes first among them, and honey is
+                never for babies under twelve months.
+              </p>
+              <p><Tier kind="contested" /></p>
+              {ESSAY_010_URL ? <p><a href={ESSAY_010_URL} className="text-gold">Read the essay, &ldquo;A Spoonful Before Sleep&rdquo;</a></p> : null}
+            </Box>
           </div>
         </Band>
 
@@ -319,6 +341,7 @@ export default function Strategies() {
               { what: 'Writing worries down before bed', where: 'Small trials support it, especially to-do lists. Real but modest.' },
               { what: 'Amber glasses', where: 'They reduce the clock signal from screens; several small trials are positive. Smaller effect than simply using screens less.' },
               { what: 'A protein-and-fat supper for night waking', where: 'The rescue response is textbook. Whether a snack fixes a given person’s waking is much less studied. A personal experiment.' },
+              { what: 'A spoonful of honey before bed', where: 'The liver’s overnight drawdown is well measured. That honey changes sleep is not: one university trial is registered, and we found no published result.' },
               { what: 'Cooling toppers and sleep-tracking wearables', where: 'Helpful for some. Independent evidence is thin, and tracking can itself become a source of worry.' },
             ]} />
           </div>
@@ -352,7 +375,7 @@ export default function Strategies() {
         </Band>
 
         <PackNext next={nextPiece('strategies')} />
-        <ClaimsBox sources={SOURCES} kinds={['established', 'observation']} />
+        <ClaimsBox sources={SOURCES} kinds={['established', 'observation', 'contested']} />
         <PackFoot />
       </article>
     </>

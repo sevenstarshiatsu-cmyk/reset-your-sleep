@@ -7,7 +7,7 @@ export function ShareButton() {
   const [copied, setCopied] = useState(false);
   async function share() {
     const url = location.origin + location.pathname;
-    const data = { title: 'The evening wind-down', text: 'A calm plan for the ninety minutes before bed, from a free five-day sleep reset.', url };
+    const data = { title: document.title, text: 'From a free five-day sleep reset, built around light and dark.', url };
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(url);

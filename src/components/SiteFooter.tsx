@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -29,6 +30,12 @@ export function SiteFooter() {
           <p>
             Byron Bay, Australia
             <a href="mailto:sleep@stevenboothacupuncture.com.au" className="flex min-h-[var(--rys-touch)] items-center break-all text-muted">sleep@stevenboothacupuncture.com.au</a>
+          </p>
+          <p className="flex flex-wrap gap-x-5">
+            <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">The five days</Link>
+            <Link href="/log" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">Sleep log</Link>
+            <Link href="/pack/sign-in" className="rys-not-owner inline-flex min-h-[var(--rys-touch)] items-center text-muted">Full Pack sign-in</Link>
+            <Link href="/pack" className="rys-owner inline-flex min-h-[var(--rys-touch)] items-center text-muted">Your Full Pack</Link>
           </p>
           <p>
             General education, not medical advice. This companion keeps anything you tick or write on this device only.

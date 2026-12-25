@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Band, ClaimsBox, SectionHead } from '@/components/Page';
-import { PackTop, PackHeader, PackNext, PackFoot, Fold } from '@/components/Pack';
+import { PackHeader, PackNext, PackFoot, Fold } from '@/components/Pack';
 import { Tier } from '@/components/Tier';
 import { ANSWERS, MORE_ANSWERS, type QA } from '@/content/answered';
 import { src } from '@/content/sources';
@@ -39,9 +39,8 @@ function Answer({ qa, n }: { qa: QA; n: number }) {
 export default function Answered() {
   return (
     <>
-      <PackTop image="armchair-book" />
       <article>
-        <PackHeader
+        <PackHeader image="armchair-book" adds="Only in the Full Pack: the questions five short days leave open."
           title="Sleep, Answered"
           when="Whenever you like"
           lede="The questions people ask me most about sleep: what holds up, what does not, and what your body has been trying to say all along."

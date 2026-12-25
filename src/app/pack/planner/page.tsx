@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Band } from '@/components/Page';
-import { PackTop, PackHeader, PackNext } from '@/components/Pack';
+import { PackHeader, PackNext } from '@/components/Pack';
 import { Planner } from '@/components/Planner';
 
 export const metadata: Metadata = { title: 'The fortnight planner' };
@@ -9,9 +9,8 @@ export const metadata: Metadata = { title: 'The fortnight planner' };
 export default function PlannerPage() {
   return (
     <>
-      <PackTop image="morning-bed" />
       <article>
-        <PackHeader title="One change at a time" when="A tool to keep" lede="Staged, not stacked. Hold one or two changes for a fortnight, so you can read what they did.">
+        <PackHeader image="morning-bed" adds="Only in the Full Pack. It works alongside the sleep log from the free reset." title="One change at a time" when="A tool to keep" lede="Staged, not stacked. Hold one or two changes for a fortnight, so you can read what they did.">
           <p className="mt-6 max-w-prose">
             If six things change and the night improves, you have learned nothing about your own body. Choose one or
             two, tick them off each day, and at the end of two weeks write down what you noticed. Then keep them and

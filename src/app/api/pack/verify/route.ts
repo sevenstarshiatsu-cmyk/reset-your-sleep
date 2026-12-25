@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { SESSION_DAYS, safeNext, sessionCookie, signToken, verifyToken } from '@/lib/packAuth';
+import { ownerCookie } from '@/lib/owner';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,5 +17,6 @@ export async function GET(req: NextRequest) {
   to.pathname = safeNext(req.nextUrl.searchParams.get('next'));
   const res = NextResponse.redirect(to);
   res.cookies.set(sessionCookie(await signToken('session', SESSION_DAYS * 86400, secret)));
+  res.cookies.set(ownerCookie(true));
   return res;
 }

@@ -67,8 +67,8 @@ export function SignInForm({ next }: { next: string }) {
       </div>
       <p className="mt-4 text-[0.85rem] text-muted">
         No password and no account. Your address is checked against the list of pack owners, used to send the link
-        through our email service, and not kept by this site. Signing in sets one cookie on this device that holds an expiry date and nothing
-        about you.
+        through our email service, and not kept by this site. Signing in sets two cookies on this device: one holds an expiry date, the
+        other only notes that this device has the pack. Neither says anything about you.
       </p>
     </form>
   );

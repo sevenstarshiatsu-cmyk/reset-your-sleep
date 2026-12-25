@@ -7,10 +7,14 @@ import { AudioPlayer } from '@/components/AudioPlayer';
 import { Tier } from '@/components/Tier';
 import { hasAudio } from '@/lib/files';
 import type React from "react";
-import { PageTop, Band, MediaSlot, FullPackBand, NextBand, ClaimsBox } from '@/components/Page';
+import { PageTop, Band, MediaSlot, NextBand, ClaimsBox } from '@/components/Page';
+import { DayStrip } from '@/components/DayStrip';
 import { TonightLine } from '@/components/TonightLine';
 import { LightPair } from '@/components/LightPair';
+import { Box } from '@/components/Pack';
 import { WAKE } from '@/content/wake';
+import { src } from '@/content/sources';
+import { ESSAY_010_URL } from '@/content/links';
 
 export const metadata: Metadata = { title: 'The evening wind-down' };
 
@@ -35,6 +39,8 @@ const SOURCES = [
     href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7853203/',
     for: 'Getting up when you cannot sleep',
   },
+  src('glycogen', 'The liver’s fuel store falls overnight'),
+  src('honeyTrial', 'Honey before bed: a trial registered, no result yet'),
 ];
 
 
@@ -45,11 +51,8 @@ export default function WindDownPage() {
 
       <article>
         <header className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 sm:pt-12">
-          <nav aria-label="The reset" className="flex flex-wrap items-center justify-between gap-x-4 text-[0.95rem]">
-            <Link href="/" className="inline-flex min-h-[var(--rys-touch)] items-center text-muted">All five days</Link>
-            <span className="text-muted">Day 2</span>
-          </nav>
-          <h1 className="mt-1 max-w-[14ch] text-[2.9rem] sm:text-[4.25rem]">The evening wind-down</h1>
+          <DayStrip day={2} />
+          <h1 className="mt-6 max-w-[14ch] text-[2.9rem] sm:text-[4.25rem]">The evening wind-down</h1>
           <p className="mt-5 max-w-prose font-serif text-[1.45rem] italic leading-snug text-muted sm:text-[1.6rem]">
             Falling asleep is not a switch. It is a descent, and it starts about ninety minutes before bed.
           </p>
@@ -129,12 +132,32 @@ export default function WindDownPage() {
                 <span className="mt-2 block text-gold">Open the log</span>
               </Link>
             </div>
+            <div id="honey" className="mt-8 scroll-mt-4">
+              <Box title="For later: a spoonful of honey" tone="line">
+                <p>
+                  It sounds like something your grandmother would have told you. Overnight the liver draws down its store
+                  of fuel, and the idea is that a little honey before bed tops it up, so the small hours pass more
+                  quietly. The first half is physiology. The second half has not been properly tested.
+                </p>
+                <p>
+                  If you are curious, wait until the five days are done, so you know what changed what. Keep a week of
+                  ordinary nights in <Link href="/log" className="text-gold">your log</Link>, then a week with one
+                  teaspoon shortly before bed, and change nothing else. Have it before you brush your teeth. It is a
+                  top-up, not a refill, so more is not a better test.
+                </p>
+                <p>
+                  Skip this one if you have diabetes or take anything that lowers blood sugar. Waking in the night is then
+                  a question for your doctor, not for a teaspoon. And honey is never for babies under twelve months.
+                </p>
+                <p className="flex flex-wrap gap-x-4 gap-y-1"><Tier kind="established" /><Tier kind="contested" /></p>
+                {ESSAY_010_URL ? <p><a href={ESSAY_010_URL} className="text-gold">Read the essay, &ldquo;A Spoonful Before Sleep&rdquo;</a></p> : null}
+              </Box>
+            </div>
           </div>
         </Band>
 
-        <FullPackBand />
         <NextBand day={2} />
-        <ClaimsBox sources={SOURCES} kinds={['established', 'observation', 'synthesis']} />
+        <ClaimsBox sources={SOURCES} kinds={['established', 'observation', 'synthesis', 'contested']} />
       </article>
     </>
   );

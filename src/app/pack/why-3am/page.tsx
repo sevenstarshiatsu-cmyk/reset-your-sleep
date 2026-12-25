@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Contents } from '@/components/Contents';
 import { Band, ClaimsBox, SectionHead, OlderMap } from '@/components/Page';
-import { PackTop, PackHeader, PackNext, PackFoot, Box, Points, Ground, Fold } from '@/components/Pack';
+import { PackHeader, PackNext, PackFoot, Box, Points, Ground, Fold } from '@/components/Pack';
 import { Tier } from '@/components/Tier';
 import { NightMap } from '@/components/NightMap';
 import { PatternNoticing } from '@/components/PatternNoticing';
@@ -23,7 +24,7 @@ const SOURCES = [
   src('hun', 'The hun and the Liver hour'),
 ];
 
-const CHAPTERS = [
+const CHAPTERS: [string, string][] = [
   ['#hour', 'Why this hour'],
   ['#causes', 'Four causes'],
   ['#yours', 'Which sounds like yours'],
@@ -159,9 +160,8 @@ const GROUND = [
 export default function Why3am() {
   return (
     <>
-      <PackTop image="clock-3am" />
       <article>
-        <PackHeader title="Why 3am?" when="This week" lede="Waking in the small hours: what is actually happening, and what helps.">
+        <PackHeader image="clock-3am" adds="Goes further than Day 1 of the free reset, which sets out the two maps. This one is for reading your own night." title="Why 3am?" when="This week" lede="Waking in the small hours: what is actually happening, and what helps.">
           <div className="mt-8">
             <Box title="If you read nothing else">
               <Points items={[
@@ -178,11 +178,7 @@ export default function Why3am() {
             here is a diagnosis, and you are not meant to recognise yourself in all of it. Most people find one or two
             paragraphs that describe their night almost exactly, and that is usually where the useful work is.
           </p>
-          <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
-            {CHAPTERS.map(([href, label]) => (
-              <a key={href} href={href} className="inline-flex min-h-[var(--rys-touch)] items-center rounded-full border border-line px-4 text-[0.95rem] text-muted no-underline">{label}</a>
-            ))}
-          </nav>
+          <Contents chapters={CHAPTERS} />
         </PackHeader>
 
         <Band tone="soft" id="hour" label="hour">
