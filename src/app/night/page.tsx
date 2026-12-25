@@ -37,7 +37,7 @@ export default function NightScreen() {
               <div>
                 <h3 className="text-[1.3rem]">{w.title}</h3>
                 <p className="mt-1">{w.text}</p>
-                {w.extra ? <p className="mt-2">{w.extra}</p> : null}
+                {(w.nightExtra ?? w.extra) ? <p className="mt-2">{w.nightExtra ?? w.extra}</p> : null}
               </div>
             </li>
           ))}

@@ -67,7 +67,7 @@ export default function Day0() {
             <div className="max-w-prose">
               <SectionHead id="why-h" tiers={<Tier kind="established" />}>Why red</SectionHead>
               <p className="mt-4">
-                There is a set of cells in your eye whose only job is to tell your brain whether it is daytime. They are
+                There is a set of cells in your eye whose main job is to tell your brain whether it is daytime. They are
                 most sensitive to blue light at around 480 nanometres: the blue of a midday sky, and of the screen you
                 may be reading this on. Late in the evening that light tells the master clock it is still day, and
                 holds back melatonin, the hormone that should be rising to carry you into sleep.
@@ -96,7 +96,7 @@ export default function Day0() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-14">
             <div className="lg:sticky lg:top-8 lg:self-start">
               <SectionHead id="iphone-h">On iPhone: the deep-red triple-click</SectionHead>
-              <p className="mt-3 max-w-prose text-muted">Five steps, once. Then a triple-click of the side button turns the screen red, and another turns it back.</p>
+              <p className="mt-3 max-w-prose text-muted">Five steps, once. Then a triple-click of the side button turns the screen red, and another turns it back. On an iPhone with a Home button, triple-click the Home button instead.</p>
               <div className="mt-6 max-w-md">
                 <MediaSlot kind="video" title="Watch Steven set it up" length="about 90 seconds" when="Recorded on his own iPhone." />
               </div>
@@ -195,8 +195,8 @@ export default function Day0() {
             <div className="max-w-prose">
               <SectionHead id="room-h" tiers={<Tier kind="established" />}>The room, not just the phone</SectionHead>
               <p className="mt-4">
-                The phone is the obvious offender, but the overhead light is the bigger one. The clock-setting cells in
-                your eye appear to be concentrated in the part of the retina that looks upward, so ceiling lights may
+                The phone is the obvious offender, but the overhead light is the bigger one. The lower part of the
+                retina, the part that looks up, appears to respond most strongly to light at night, so ceiling lights may
                 have the most direct line to your body clock.
               </p>
               <p className="mt-4">

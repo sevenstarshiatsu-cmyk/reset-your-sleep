@@ -63,7 +63,7 @@ export default function Day1() {
                 forgotten.
               </p>
               <p className="mt-4">
-                We are the best-lit humans who have ever lived, and by most measures not the best-slept. We sanitise our
+                We are the best-lit humans who have ever lived, and few of us would say the best-slept. We sanitise our
                 water, our hands and our kitchen benches. Yet the one exposure that reaches all the way to the master
                 clock in the brain, light itself and its absence, we manage with almost no discipline at all.
               </p>
@@ -168,12 +168,12 @@ export default function Day1() {
                 In 2002, two papers in the journal Science (Berson, Dunn and Takao; Hattar and colleagues) showed that
                 the retina holds a third kind of light-sensitive cell beyond the rods and cones. These cells carry a
                 pigment, melanopsin, most sensitive to blue light around 480 nanometres. They run a dedicated line to the
-                master clock in the brain, and their whole job is to answer one question for the body: is it day?
+                master clock in the brain, and their main job is to answer one question for the body: is it day?
               </p>
               <p className="mt-4">
                 Two quirks matter. This pathway does not tune light out the way conscious vision does, so evening light
-                keeps registering with the clock long after it has stopped feeling bright. And these cells appear to be
-                concentrated in the lower part of the retina, which looks up. Overhead light may speak most directly to
+                keeps registering with the clock long after it has stopped feeling bright. And the lower part of the retina,
+                the part that looks up, appears to respond most strongly to light at night. Overhead light may speak most directly to
                 the part of you that decides whether it is night.
               </p>
             </div>

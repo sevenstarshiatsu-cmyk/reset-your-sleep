@@ -66,8 +66,8 @@ export default function Home() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 id="join-h" className="text-[2rem]">Start the reset</h2>
           <p className="mx-auto mt-3 max-w-prose">
-            The five days arrive by email, one a day at about 6 pm, starting the moment you sign up. Free, and you can
-            leave with one click.
+            The five days arrive by email. The first comes as soon as you confirm your address, then one a day at about
+            6 pm. Free, and you can leave with one click.
           </p>
           <div className="mt-6 rounded-2xl border border-dashed border-line px-4 py-6 text-muted">
             The sign-up form goes here.
@@ -83,7 +83,7 @@ export default function Home() {
             Some people argue that the electromagnetic environment we sleep in (the router, the phone charging by the
             bed, the devices a hand&rsquo;s width from the head) shapes our nights alongside light. Whether it affects
             sleep in a way that matters is genuinely unsettled. I include it because the changes cost nothing and take
-            nothing away: phone across the room on flight mode, nothing charging by your head, Wi-Fi on a timer
+            nothing away: phone on flight mode and far from reach, nothing charging by your head, Wi-Fi on a timer
             overnight. Do the light habits first.
           </p>
         </div>

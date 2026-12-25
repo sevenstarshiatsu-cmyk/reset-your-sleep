@@ -2,7 +2,7 @@ import type React from 'react';
 import { IconGetUp, IconLowLight, IconClockAway, IconCalm, IconDecline } from '@/components/WakeIcons';
 
 // If you wake in the night. Shared by the wind-down page and the night screen.
-export const WAKE: { icon: React.ReactNode; title: string; text: React.ReactNode; extra?: React.ReactNode; tier?: 'established' | 'observation' }[] = [
+export const WAKE: { icon: React.ReactNode; title: string; text: React.ReactNode; extra?: React.ReactNode; nightExtra?: React.ReactNode; tier?: 'established' | 'observation' }[] = [
   {
     icon: <IconGetUp />,
     title: 'Don’t fight it lying there',
@@ -19,6 +19,8 @@ export const WAKE: { icon: React.ReactNode; title: string; text: React.ReactNode
     title: 'Stop checking the clock',
     text: 'Turn it away. Knowing the time only adds arithmetic and dread.',
     extra: <>Do <strong className="font-semibold">not</strong> give in to the temptation to touch your phone!</>,
+    // The night screen is read on the phone itself, so it gets a gentler line. The wind-down page keeps Steven's.
+    nightExtra: <>Then put the phone down, and leave it there.</>,
   },
   {
     icon: <IconCalm />,
